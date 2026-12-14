@@ -11,6 +11,9 @@ npm run dev
 
 Open the URL Vite prints. Use the on-screen controls or the left and right arrow keys to move through a deck.
 
+Run `npm run format` to apply Biome formatting and `npm run lint` to lint with Oxlint.
+Husky is set up during `npm install` and runs Biome on staged files before each commit.
+
 ## Add a document
 
 1. Save a Markdown file in one of the folders under `src/entities/study-catalog/model/content/`. Use a URL-friendly file name such as `browser-rendering.md`.

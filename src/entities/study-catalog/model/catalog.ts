@@ -42,7 +42,10 @@ export const categories = [
     .filter(([path]) => path.startsWith(`./content/${category.slug}/`))
     .map(([path, { markdown, highlights }]) => {
       const slug = path.slice(path.lastIndexOf('/') + 1, -3)
-      const slides = markdown.split(/^<!-- slide -->[ \t]*$/m).map((slide) => slide.trim()).filter(Boolean)
+      const slides = markdown
+        .split(/^<!-- slide -->[ \t]*$/m)
+        .map((slide) => slide.trim())
+        .filter(Boolean)
       return {
         slug,
         title: slides[0]?.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? slug.replaceAll('-', ' '),

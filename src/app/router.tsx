@@ -18,7 +18,13 @@ function CatalogRoute() {
   if (!doc) return <NotFoundPage />
 
   return (
-    <Suspense fallback={<main className={detailPage} role="status">Loading deck…</main>}>
+    <Suspense
+      fallback={
+        <main className={detailPage} role="status">
+          Loading deck…
+        </main>
+      }
+    >
       <DocumentPage key={doc.path} category={category} doc={doc} />
     </Suspense>
   )

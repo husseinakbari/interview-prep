@@ -6,8 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "format": "biome format --write .",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepare": "node .husky/install.mjs"
+  },
+  "lint-staged": {
+    "*": "biome format --write --no-errors-on-unmatched --files-ignore-unknown=true"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
@@ -23,10 +28,13 @@
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
     "oxlint": "^1.94.0",
     "remark-parse": "^11.0.0",
     "shiki": "^4.6.1",

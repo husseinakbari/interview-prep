@@ -28,16 +28,24 @@ function studyMarkdown(): Plugin {
       visit(parser.parse(markdown), 'code', ({ lang, value }) => {
         const language = lang?.toLowerCase() ?? ''
         if (Object.hasOwn(bundledLanguages, language)) {
-          blocks.set(codeHighlightKey(language, value), { language: language as keyof typeof bundledLanguages, source: value })
+          blocks.set(codeHighlightKey(language, value), {
+            language: language as keyof typeof bundledLanguages,
+            source: value,
+          })
         }
       })
 
-      const highlights = Object.fromEntries(await Promise.all(
-        [...blocks].map(async ([key, { language, source }]) => {
-          const { tokens } = await codeToTokens(source, { lang: language, theme: 'github-dark' })
-          return [key, tokens.map((line) => line.map(({ content, color }) => ({ content, color })))]
-        }),
-      ))
+      const highlights = Object.fromEntries(
+        await Promise.all(
+          [...blocks].map(async ([key, { language, source }]) => {
+            const { tokens } = await codeToTokens(source, { lang: language, theme: 'github-dark' })
+            return [
+              key,
+              tokens.map((line) => line.map(({ content, color }) => ({ content, color }))),
+            ]
+          }),
+        ),
+      )
       const lesson: StudyMarkdown = { markdown, highlights }
       return `export default ${JSON.stringify(lesson)}`
     },

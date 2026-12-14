@@ -89,7 +89,15 @@ export default function DocumentPage({ category, doc }: { category: Category; do
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (!deck.current || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (
+        !deck.current ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      )
+        return
       if (event.key === 'ArrowLeft') deck.current.prev()
       else if (event.key === 'ArrowRight') deck.current.next()
       else return
@@ -115,21 +123,47 @@ export default function DocumentPage({ category, doc }: { category: Category; do
         <ArrowLeft size={17} aria-hidden /> {category.title}
       </Link>
       <div className="mb-4 flex items-center justify-between gap-3 min-[641px]:items-end">
-        <h1 className="font-display text-[clamp(22px,3.2vw,30px)] leading-[1.15] font-extrabold tracking-[-.045em]">{doc.title}</h1>
+        <h1 className="font-display text-[clamp(22px,3.2vw,30px)] leading-[1.15] font-extrabold tracking-[-.045em]">
+          {doc.title}
+        </h1>
         {document.fullscreenEnabled && (
-          <button type="button" className={fullscreenButton} aria-label="Fullscreen" onClick={toggleFullscreen}>
-            <Maximize size={16} aria-hidden /> <span className="hidden min-[641px]:inline">Fullscreen</span>
+          <button
+            type="button"
+            className={fullscreenButton}
+            aria-label="Fullscreen"
+            onClick={toggleFullscreen}
+          >
+            <Maximize size={16} aria-hidden />{' '}
+            <span className="hidden min-[641px]:inline">Fullscreen</span>
           </button>
         )}
       </div>
-      {fullscreenError && <p className={errorMessage} role="status">Fullscreen is unavailable in this browser.</p>}
-      {deckError && <p className={errorMessage} role="status">The deck could not load. Refresh the page to try again.</p>}
-      <div className={`overflow-hidden bg-paper ${fullscreen ? 'flex flex-col' : 'rounded-[15px] border border-[#d7e3d7]'}`} ref={viewer} aria-label="Presentation">
+      {fullscreenError && (
+        <p className={errorMessage} role="status">
+          Fullscreen is unavailable in this browser.
+        </p>
+      )}
+      {deckError && (
+        <p className={errorMessage} role="status">
+          The deck could not load. Refresh the page to try again.
+        </p>
+      )}
+      <div
+        className={`overflow-hidden bg-paper ${fullscreen ? 'flex flex-col' : 'rounded-[15px] border border-[#d7e3d7]'}`}
+        ref={viewer}
+        aria-label="Presentation"
+      >
         <div className={`@container ${fullscreen ? 'min-h-0 flex-1' : 'aspect-video'}`}>
           <div className="reveal size-full bg-[#182b24]" ref={stage}>
             <div className="slides text-left">
               {doc.slides.map((markdown, index) => (
-                <StudySlide key={index} title={category.title} markdown={markdown} highlights={doc.highlights} opening={index === 0} />
+                <StudySlide
+                  key={index}
+                  title={category.title}
+                  markdown={markdown}
+                  highlights={doc.highlights}
+                  opening={index === 0}
+                />
               ))}
             </div>
           </div>
@@ -138,18 +172,43 @@ export default function DocumentPage({ category, doc }: { category: Category; do
           <span className="absolute left-[13px] hidden text-[11px] text-mist min-[641px]:inline">
             <kbd className={keyboardKey}>←</kbd> <kbd className={keyboardKey}>→</kbd> to navigate
           </span>
-          <div className={`flex min-h-[38px] items-center justify-center gap-3 ${fullscreen ? 'max-[431px]:mr-9' : ''}`} role="group" aria-label="Slide navigation">
-            <button type="button" className={navButton} disabled={!ready || current <= 1} onClick={() => deck.current?.prev()}>
+          <div
+            className={`flex min-h-[38px] items-center justify-center gap-3 ${fullscreen ? 'max-[431px]:mr-9' : ''}`}
+            role="group"
+            aria-label="Slide navigation"
+          >
+            <button
+              type="button"
+              className={navButton}
+              disabled={!ready || current <= 1}
+              onClick={() => deck.current?.prev()}
+            >
               <ChevronLeft size={18} aria-hidden /> <span>Previous</span>
             </button>
-            <span className="min-w-[35px] text-center text-[13px] text-mist tabular-nums" aria-live="polite">{current} / {doc.slides.length}</span>
-            <button type="button" className={navButton} disabled={!ready || current >= doc.slides.length} onClick={() => deck.current?.next()}>
+            <span
+              className="min-w-[35px] text-center text-[13px] text-mist tabular-nums"
+              aria-live="polite"
+            >
+              {current} / {doc.slides.length}
+            </span>
+            <button
+              type="button"
+              className={navButton}
+              disabled={!ready || current >= doc.slides.length}
+              onClick={() => deck.current?.next()}
+            >
               <span>Next</span> <ChevronRight size={18} aria-hidden />
             </button>
           </div>
           {fullscreen && (
-            <button type="button" className={`${fullscreenButton} absolute right-3`} aria-label="Exit fullscreen" onClick={toggleFullscreen}>
-              <Minimize size={16} aria-hidden /> <span className="hidden min-[641px]:inline">Exit fullscreen</span>
+            <button
+              type="button"
+              className={`${fullscreenButton} absolute right-3`}
+              aria-label="Exit fullscreen"
+              onClick={toggleFullscreen}
+            >
+              <Minimize size={16} aria-hidden />{' '}
+              <span className="hidden min-[641px]:inline">Exit fullscreen</span>
             </button>
           )}
         </div>

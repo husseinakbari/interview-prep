@@ -18,11 +18,19 @@ export default function DeckIllustration() {
       <span className="absolute left-[53%] h-[90%] border-l border-dashed border-[#7e9d85] opacity-[.46]" />
       <span className={`${spark} bottom-[17%] left-[14%]`}>+</span>
       <span className={`${spark} top-[16%] right-[12%]`}>+</span>
-      <div className={`${card} -translate-x-[13%] translate-y-[7%] -rotate-12 border-[#9db9a2] bg-[#b6d2b9]`} />
-      <div className={`${card} translate-x-[11%] translate-y-[9%] rotate-[9deg] border-[#9db9a2] bg-[#d4e5cf]`} />
-      <div className={`${card} grid -translate-y-[3%] -rotate-[4deg] grid-rows-[20px_1fr_13px] overflow-hidden border-[#9ab49f] bg-[#fbfcf6] shadow-[0_14px_28px_#24452b26] min-[641px]:grid-rows-[27px_1fr_26px]`}>
+      <div
+        className={`${card} -translate-x-[13%] translate-y-[7%] -rotate-12 border-[#9db9a2] bg-[#b6d2b9]`}
+      />
+      <div
+        className={`${card} translate-x-[11%] translate-y-[9%] rotate-[9deg] border-[#9db9a2] bg-[#d4e5cf]`}
+      />
+      <div
+        className={`${card} grid -translate-y-[3%] -rotate-[4deg] grid-rows-[20px_1fr_13px] overflow-hidden border-[#9ab49f] bg-[#fbfcf6] shadow-[0_14px_28px_#24452b26] min-[641px]:grid-rows-[27px_1fr_26px]`}
+      >
         <div className="flex items-center gap-[5px] border-b border-[#deeadb] bg-[#f0f5eb] px-3">
-          {[0, 1, 2].map((dot) => <i key={dot} className="size-1.5 rounded-full bg-[#9eb8a1]" />)}
+          {[0, 1, 2].map((dot) => (
+            <i key={dot} className="size-1.5 rounded-full bg-[#9eb8a1]" />
+          ))}
           <span className="ml-auto h-[5px] w-[33px] rounded-full bg-[#d6e4d4]" />
         </div>
         <div className="grid grid-cols-[1.1fr_1fr] items-center gap-[12%] px-[10%] py-[7%] min-[641px]:py-[8%]">
@@ -41,7 +49,9 @@ export default function DeckIllustration() {
         </div>
         <div className="flex items-start justify-center gap-[5px]">
           <i className="h-[5px] w-[15px] rounded-full bg-[#62916e]" />
-          {[0, 1, 2].map((dot) => <i key={dot} className="size-[5px] rounded-full bg-[#c9dbc9]" />)}
+          {[0, 1, 2].map((dot) => (
+            <i key={dot} className="size-[5px] rounded-full bg-[#c9dbc9]" />
+          ))}
         </div>
       </div>
     </div>
