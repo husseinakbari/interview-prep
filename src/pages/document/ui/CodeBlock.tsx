@@ -1,5 +1,5 @@
 import { Fragment, useRef, useState } from 'react'
-import type { CodeToken } from './studyMarkdown'
+import type { CodeToken } from '@/shared/lib'
 
 const languageNames: Record<string, string> = {
   js: 'JavaScript',

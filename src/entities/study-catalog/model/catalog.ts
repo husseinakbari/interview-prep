@@ -1,5 +1,5 @@
 import { Atom, Braces, MessagesSquare, Network } from 'lucide-react'
-import type { StudyMarkdown } from './studyMarkdown'
+import type { StudyMarkdown } from '@/shared/lib'
 
 const markdownFiles = import.meta.glob<StudyMarkdown>('./content/*/*.md', {
   eager: true,

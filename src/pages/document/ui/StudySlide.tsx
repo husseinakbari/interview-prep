@@ -1,8 +1,8 @@
 import Markdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import CodeBlock from './CodeBlock'
-import { codeHighlightKey } from './studyMarkdown'
-import type { CodeHighlights } from './studyMarkdown'
+import { codeHighlightKey } from '@/shared/lib'
+import type { CodeHighlights } from '@/shared/lib'
 
 const markdownStyles = `
   [&>*+*]:mt-[.55em]

@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import remarkGfm from 'remark-gfm'
@@ -8,8 +9,8 @@ import { unified } from 'unified'
 import { visit } from 'unist-util-visit'
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
-import { codeHighlightKey } from './src/studyMarkdown.ts'
-import type { StudyMarkdown } from './src/studyMarkdown.ts'
+import { codeHighlightKey } from './src/shared/lib/index.ts'
+import type { StudyMarkdown } from './src/shared/lib/index.ts'
 
 function studyMarkdown(): Plugin {
   const parser = unified().use(remarkParse).use(remarkGfm)
@@ -45,5 +46,8 @@ function studyMarkdown(): Plugin {
 
 export default defineConfig({
   plugins: [studyMarkdown(), react(), tailwindcss()],
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
   server: { port: 4000, strictPort: true },
 })

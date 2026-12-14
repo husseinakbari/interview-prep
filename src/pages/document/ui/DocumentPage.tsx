@@ -4,8 +4,8 @@ import { Link } from 'react-router'
 import Reveal from 'reveal.js'
 import type { RevealApi } from 'reveal.js'
 import './reveal.css'
-import type { Category, StudyDoc } from './catalog'
-import { backLink, detailPage } from './layout'
+import type { Category, StudyDoc } from '@/entities/study-catalog'
+import { backLink, detailPage } from '@/shared/ui'
 import StudySlide from './StudySlide'
 
 const fullscreenButton =
@@ -15,7 +15,7 @@ const navButton =
 const keyboardKey = 'inline-block rounded border border-line px-1 py-px'
 const errorMessage = 'mb-2 text-[13px] text-[#8d3b26]'
 
-export default function DocumentView({ category, doc }: { category: Category; doc: StudyDoc }) {
+export default function DocumentPage({ category, doc }: { category: Category; doc: StudyDoc }) {
   const viewer = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const deck = useRef<RevealApi | null>(null)
