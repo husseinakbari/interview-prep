@@ -1,0 +1,31 @@
+@layer theme, base, vendor, components, utilities;
+
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/manrope";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Manrope Variable", system-ui, sans-serif;
+  --color-ink: #1b2b23;
+  --color-mist: #56665d;
+  --color-forest: #214f39;
+  --color-line: #dce5db;
+  --color-paper: #fdfefa;
+}
+
+@layer base {
+  :root {
+    @apply bg-[#f8f9f4] text-ink antialiased;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  button:enabled {
+    @apply cursor-pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-[#337c54];
+  }
+}
