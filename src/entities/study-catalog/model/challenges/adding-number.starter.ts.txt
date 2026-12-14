@@ -1,0 +1,4 @@
+function addingNumber(...items: number[]): number {
+  // Add all the arguments.
+  return 0
+}

@@ -1,0 +1,4 @@
+function ArrayChallenge(arr: Array<number>): string {
+  // Find the pairs that add up to arr[0].
+  return ''
+}

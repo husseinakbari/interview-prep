@@ -1,0 +1,4 @@
+function quickSort(items: number[]): number[] {
+  // Partition around the first item, then sort each partition.
+  return items
+}

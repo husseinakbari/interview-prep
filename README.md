@@ -33,7 +33,7 @@ Practice explaining how a document becomes pixels.
 - Calculate layout and paint the result.
 ```
 
-The document appears automatically in its category. Selecting a category with one deck opens that deck directly. Categories with multiple decks show a list. To add a category, create its folder under `src/entities/study-catalog/model/content/` and register its slug, title, description, and icon in `src/entities/study-catalog/model/catalog.ts`.
+The document appears automatically in its category. Select a category in the library, then choose a deck or challenge from its list. To add a category, create its folder under `src/entities/study-catalog/model/content/` and register its slug, title, description, and icon in `src/entities/study-catalog/model/catalog.ts`.
 
 Run `npm run build` for a production build. Configure a static host to serve `index.html` for app routes so direct document links work.
 

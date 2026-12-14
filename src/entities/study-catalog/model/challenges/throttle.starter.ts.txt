@@ -1,0 +1,7 @@
+function throttle<This, Args extends unknown[]>(
+  callback: (this: This, ...args: Args) => void,
+  intervalMs: number,
+): (this: This, ...args: Args) => void {
+  // Return a function that runs the callback only when the cooldown has expired.
+  throw new Error('Implement throttle')
+}

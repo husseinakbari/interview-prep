@@ -1,0 +1,4 @@
+function bubbleSort(items: number[]): number[] {
+  // Swap adjacent items until the array is sorted.
+  return items
+}

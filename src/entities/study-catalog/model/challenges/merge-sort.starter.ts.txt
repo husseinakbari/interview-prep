@@ -1,0 +1,4 @@
+function mergeSort(items: number[]): number[] {
+  // Sort the two halves, then merge them.
+  return items
+}

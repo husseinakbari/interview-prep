@@ -1,0 +1,7 @@
+function factorial(n: number): number {
+  // Use recursion to compute n!.
+  throw new Error('Implement factorial')
+}
+
+factorial(0) // 1
+factorial(5) // 120

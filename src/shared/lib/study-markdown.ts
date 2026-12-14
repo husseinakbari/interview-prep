@@ -1,6 +1,11 @@
 export type CodeToken = { content: string; color?: string }
 export type CodeHighlights = Record<string, CodeToken[][]>
 
+export type HighlightedCode = {
+  source: string
+  tokens: CodeToken[][]
+}
+
 export type StudyMarkdown = {
   markdown: string
   highlights: CodeHighlights

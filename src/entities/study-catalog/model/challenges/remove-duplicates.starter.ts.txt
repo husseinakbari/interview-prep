@@ -1,0 +1,4 @@
+function removeDublicate(arr: number[]): number[] {
+  // Keep the first occurrence of each number.
+  return []
+}

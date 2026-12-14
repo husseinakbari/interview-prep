@@ -1,0 +1,10 @@
+function plusOne(digits: number[]): number[] {
+  // Add one and carry through any trailing nines.
+  return digits
+}
+
+plusOne([1, 2, 9]) // [1, 3, 0]
+plusOne([4, 3, 2, 1]) // [4, 3, 2, 2]
+plusOne([9]) // [1, 0]
+plusOne([9, 9]) // [1, 0, 0]
+plusOne([0]) // [1]

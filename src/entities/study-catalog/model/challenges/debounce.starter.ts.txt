@@ -1,0 +1,7 @@
+function debounce<This, Args extends unknown[]>(
+  callback: (this: This, ...args: Args) => void,
+  delayMs: number,
+): (this: This, ...args: Args) => void {
+  // Return a function that resets the delay on every call.
+  throw new Error('Implement debounce')
+}

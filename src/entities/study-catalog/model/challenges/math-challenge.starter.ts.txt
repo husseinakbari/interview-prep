@@ -1,0 +1,4 @@
+function MathChallenge(num: string): string {
+  // Find the largest pair of adjacent digits.
+  return '0'
+}

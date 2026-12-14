@@ -1,0 +1,19 @@
+const x = {
+  name: 'John',
+  age: 25,
+  address: {
+    city: 'Example City',
+    country: 'Example Country',
+  },
+  hobbies: ['reading', 'coding'],
+  hello() {
+    console.log('Hello')
+  },
+}
+
+function deepCopy<T>(value: T): T {
+  // Recursively copy the value.
+  throw new Error('Implement deepCopy')
+}
+
+deepCopy(x)

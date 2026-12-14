@@ -1,0 +1,28 @@
+type Entry = readonly [key: string | number, value: unknown]
+
+type ObjectBuilder = {
+  camelifyKeys(): ObjectBuilder
+  toDepth(limit: number): ObjectBuilder
+  fromArray(entries: readonly Entry[]): Record<string, unknown>
+}
+
+function makeObject(): ObjectBuilder {
+  // Return a builder with chainable options and an entry converter.
+  throw new Error('Implement makeObject')
+}
+
+const data: Entry[] = [
+  ['a-a', 42],
+  ['b-bb', true],
+  [
+    'c',
+    [
+      ['d', []],
+      [4, { foo: 'bar' }],
+      ['f', [['g-ggg', [[2, () => {}]]]]],
+    ],
+  ],
+]
+
+const result1 = makeObject().camelifyKeys().toDepth(3).fromArray(data)
+const result2 = makeObject().toDepth(3).camelifyKeys().fromArray(data)

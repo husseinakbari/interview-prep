@@ -1,0 +1,4 @@
+function maxNumberOfBalloons(text: string): number {
+  // Count the letters needed to form complete copies of "balloon".
+  return 0
+}

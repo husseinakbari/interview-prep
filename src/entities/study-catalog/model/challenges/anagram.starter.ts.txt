@@ -1,0 +1,8 @@
+function isAnagram(s: string, t: string): boolean {
+  // Compare how many times each character appears.
+  return false
+}
+
+isAnagram('anagram', 'nagaram') // true
+isAnagram('rat', 'car') // false
+isAnagram('aacc', 'ccac') // false

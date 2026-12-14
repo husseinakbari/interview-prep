@@ -1,0 +1,4 @@
+function charCount(value: string): boolean {
+  // Count each character and compare the distinct counts.
+  return false
+}

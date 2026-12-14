@@ -1,0 +1,10 @@
+function add(first: number, second: number): number
+function add(first: number): (second: number) => number
+function add(first: number, second?: number): number | ((second: number) => number) {
+  // Return a sum or a function that adds the second number.
+  throw new Error('Implement add')
+}
+
+console.log(add(5, 7)) // 12
+console.log(add(5)(7)) // 12
+console.log(add(3)(7)) // 10

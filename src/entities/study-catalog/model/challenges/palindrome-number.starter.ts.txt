@@ -1,0 +1,8 @@
+function isPalindrome(x: number): boolean {
+  // Compare the digits with their reverse.
+  return false
+}
+
+isPalindrome(121) // true
+isPalindrome(-121) // false
+isPalindrome(10) // false

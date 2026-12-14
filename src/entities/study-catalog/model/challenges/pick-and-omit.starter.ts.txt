@@ -1,0 +1,11 @@
+type MyPick<T, K extends keyof T> = unknown
+type MyOmit<T, K extends PropertyKey> = unknown
+
+type User = {
+  readonly id: number
+  name?: string
+  active: boolean
+}
+
+type Picked = MyPick<User, 'id' | 'name'>
+type Omitted = MyOmit<User, 'active'>

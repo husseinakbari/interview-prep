@@ -1,7 +1,8 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes, useParams } from 'react-router'
-import { categories } from '@/entities/study-catalog'
-import { CategoryPage } from '@/pages/category'
+import { categories, codeChallengeCategory, codeChallenges } from '@/entities/study-catalog'
+import { CategoryPage, CodeChallengeCategoryPage } from '@/pages/category'
+import { CodeChallengePage } from '@/pages/code-challenge'
 import { LibraryPage } from '@/pages/library'
 import { NotFoundPage } from '@/pages/not-found'
 import { detailPage } from '@/shared/ui'
@@ -30,12 +31,27 @@ function CatalogRoute() {
   )
 }
 
+function CodeChallengeRoute() {
+  const { challengeSlug } = useParams()
+  const challenge = codeChallenges.find(({ slug }) => slug === challengeSlug)
+  return challenge ? (
+    <CodeChallengePage key={challenge.slug} challenge={challenge} />
+  ) : (
+    <NotFoundPage />
+  )
+}
+
 export default function App() {
   return (
     <BrowserRouter>
       <Header />
       <Routes>
         <Route path="/" element={<LibraryPage />} />
+        <Route path={codeChallengeCategory.path} element={<CodeChallengeCategoryPage />} />
+        <Route
+          path={`${codeChallengeCategory.path}/:challengeSlug`}
+          element={<CodeChallengeRoute />}
+        />
         <Route path="/categories/:categorySlug" element={<CatalogRoute />} />
         <Route path="/categories/:categorySlug/:docSlug" element={<CatalogRoute />} />
         <Route path="*" element={<NotFoundPage />} />

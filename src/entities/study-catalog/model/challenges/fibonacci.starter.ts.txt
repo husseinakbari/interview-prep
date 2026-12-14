@@ -1,0 +1,8 @@
+function fibonacci(n: number): number {
+  // Use recursion to find the term at index n.
+  throw new Error('Implement fibonacci')
+}
+
+fibonacci(0) // 0
+fibonacci(1) // 1
+fibonacci(5) // 5

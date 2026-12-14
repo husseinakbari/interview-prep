@@ -1,52 +1,50 @@
-import { ArrowDown, ArrowRight, Layers2 } from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
-import { categories } from '@/entities/study-catalog'
+import { categories, codeChallengeCategory, codeChallenges } from '@/entities/study-catalog'
 import type { Category } from '@/entities/study-catalog'
 import { categoryIcon, libraryWidth, SectionHeading } from '@/shared/ui'
 import DeckIllustration from './DeckIllustration'
 
-function CategoryCard({ category }: { category: Category }) {
-  const { icon: Icon, docs, slug, title, description, palette } = category
-  const categoryPath = docs.length === 1 ? docs[0].path : `/categories/${slug}`
+function CategoryCard({
+  category,
+  path,
+  count,
+  itemLabel,
+}: {
+  category: Pick<Category, 'icon' | 'title' | 'description' | 'palette'>
+  path: string
+  count: number
+  itemLabel: string
+}) {
+  const { icon: Icon, title, description, palette } = category
   return (
-    <article
-      className={`${palette} flex flex-col rounded-[15px] border border-line bg-paper px-[17px] pt-[17px] transition-[border-color,box-shadow] duration-200 hover:border-[#b6cbbb] hover:shadow-[0_6px_15px_#1e3d2710] motion-reduce:transition-none min-[641px]:min-h-[186px] min-[1051px]:min-h-[207px]`}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <span className={`${categoryIcon} size-[43px]`}>
-          <Icon size={23} strokeWidth={1.85} aria-hidden />
-        </span>
-        <span className="rounded-full border border-[#e5ebe2] px-2 py-1 text-[11px] font-[650] whitespace-nowrap text-[#536559]">
-          {docs.length} {docs.length === 1 ? 'deck' : 'decks'}
-        </span>
-      </div>
-      <h3 className="mt-3 font-display text-xl/[1.15] font-extrabold tracking-[-.038em]">
-        <Link
-          to={categoryPath}
-          className="underline-offset-[3px] hover:text-forest hover:underline"
-        >
+    <article className={palette}>
+      <Link
+        to={path}
+        className="group flex h-full flex-col rounded-[15px] border border-line bg-paper px-[17px] pt-[17px] transition-[border-color,box-shadow] duration-200 hover:border-[#b6cbbb] hover:shadow-[0_6px_15px_#1e3d2710] motion-reduce:transition-none min-[641px]:min-h-[186px] min-[1051px]:min-h-[207px]"
+      >
+        <div className="flex items-start justify-between gap-2">
+          <span className={`${categoryIcon} size-[43px]`}>
+            <Icon size={23} strokeWidth={1.85} aria-hidden />
+          </span>
+          <span className="rounded-full border border-[#e5ebe2] px-2 py-1 text-[11px] font-[650] whitespace-nowrap text-[#536559]">
+            {count} {itemLabel}
+            {count === 1 ? '' : 's'}
+          </span>
+        </div>
+        <h3 className="mt-3 font-display text-xl/[1.15] font-extrabold tracking-[-.038em] underline-offset-[3px] group-hover:text-forest group-hover:underline">
           {title}
-        </Link>
-      </h3>
-      <p className="mt-[7px] mb-3 text-[13px]/[1.48] text-mist">{description}</p>
-      <div className="mt-auto border-t border-[#e8ede6]">
-        {docs[0] ? (
-          <Link
-            to={docs[0].path}
-            className="group flex min-h-12 items-center gap-2 text-xs font-bold text-[#315a41]"
-          >
-            <Layers2 size={16} className="shrink-0" aria-hidden />
-            <span className="underline-offset-[3px] group-hover:underline">{docs[0].title}</span>
-            <ArrowRight
-              size={16}
-              className="ml-auto shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] motion-reduce:transition-none"
-              aria-hidden
-            />
-          </Link>
-        ) : (
-          <span className="inline-block py-3 text-sm text-mist">No decks yet</span>
-        )}
-      </div>
+        </h3>
+        <p className="mt-[7px] mb-3 text-[13px]/[1.48] text-mist">{description}</p>
+        <span className="mt-auto flex min-h-12 items-center gap-2 border-t border-[#e8ede6] text-xs font-bold text-[#315a41]">
+          View {itemLabel}s
+          <ArrowRight
+            size={16}
+            className="ml-auto shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] motion-reduce:transition-none"
+            aria-hidden
+          />
+        </span>
+      </Link>
     </article>
   )
 }
@@ -85,12 +83,24 @@ export function LibraryPage() {
         <SectionHeading
           id="category-title"
           title="Browse categories"
-          count={`${categories.length} categories`}
+          count={`${categories.length + 1} categories`}
         />
-        <div className="grid grid-cols-1 gap-3 min-[641px]:grid-cols-2 min-[641px]:gap-4 min-[1051px]:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[641px]:grid-cols-2 min-[641px]:gap-4 min-[951px]:grid-cols-3 min-[1151px]:grid-cols-4">
           {categories.map((category) => (
-            <CategoryCard key={category.slug} category={category} />
+            <CategoryCard
+              key={category.slug}
+              category={category}
+              path={`/categories/${category.slug}`}
+              count={category.docs.length}
+              itemLabel="deck"
+            />
           ))}
+          <CategoryCard
+            category={codeChallengeCategory}
+            path={codeChallengeCategory.path}
+            count={codeChallenges.length}
+            itemLabel="challenge"
+          />
         </div>
       </section>
     </main>

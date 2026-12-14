@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises'
+import { extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
@@ -10,40 +11,61 @@ import { visit } from 'unist-util-visit'
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import { codeHighlightKey } from './src/shared/lib/index.ts'
-import type { StudyMarkdown } from './src/shared/lib/index.ts'
+import type { CodeToken, HighlightedCode, StudyMarkdown } from './src/shared/lib/index.ts'
 
-function studyMarkdown(): Plugin {
+type HighlightLanguage = keyof typeof bundledLanguages
+
+function isHighlightLanguage(language: string): language is HighlightLanguage {
+  return Object.hasOwn(bundledLanguages, language)
+}
+
+async function highlightCode(source: string, language: HighlightLanguage): Promise<CodeToken[][]> {
+  const { tokens } = await codeToTokens(source, { lang: language, theme: 'github-dark' })
+  return tokens.map((line) => line.map(({ content, color }) => ({ content, color })))
+}
+
+function studyContent(): Plugin {
   const parser = unified().use(remarkParse).use(remarkGfm)
 
   return {
-    name: 'study-markdown',
+    name: 'study-content',
     enforce: 'pre',
     async load(id) {
-      if (!id.endsWith('.md?study')) return
+      const [path, query] = id.split('?', 2)
+      const params = new URLSearchParams(query)
+      const isCode = params.has('highlight')
+      if (!isCode && !(params.has('study') && path.endsWith('.md'))) return
 
-      const path = id.slice(0, -'?study'.length)
       this.addWatchFile(path)
-      const markdown = await readFile(path, 'utf8')
-      const blocks = new Map<string, { language: keyof typeof bundledLanguages; source: string }>()
+      const content = await readFile(path, 'utf8')
+      if (isCode) {
+        const language = extname(path.replace(/\.txt$/, ''))
+          .slice(1)
+          .toLowerCase()
+        if (!isHighlightLanguage(language)) {
+          this.error(`No Shiki grammar for ${path}`)
+        }
+
+        const source = content.trimEnd()
+        const code: HighlightedCode = { source, tokens: await highlightCode(source, language) }
+        return `export default ${JSON.stringify(code)}`
+      }
+
+      const markdown = content
+      const blocks = new Map<string, { language: HighlightLanguage; source: string }>()
       visit(parser.parse(markdown), 'code', ({ lang, value }) => {
         const language = lang?.toLowerCase() ?? ''
-        if (Object.hasOwn(bundledLanguages, language)) {
-          blocks.set(codeHighlightKey(language, value), {
-            language: language as keyof typeof bundledLanguages,
-            source: value,
-          })
+        if (isHighlightLanguage(language)) {
+          blocks.set(codeHighlightKey(language, value), { language, source: value })
         }
       })
 
       const highlights = Object.fromEntries(
         await Promise.all(
-          [...blocks].map(async ([key, { language, source }]) => {
-            const { tokens } = await codeToTokens(source, { lang: language, theme: 'github-dark' })
-            return [
-              key,
-              tokens.map((line) => line.map(({ content, color }) => ({ content, color }))),
-            ]
-          }),
+          [...blocks].map(async ([key, { language, source }]) => [
+            key,
+            await highlightCode(source, language),
+          ]),
         ),
       )
       const lesson: StudyMarkdown = { markdown, highlights }
@@ -53,7 +75,7 @@ function studyMarkdown(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [studyMarkdown(), react(), tailwindcss()],
+  plugins: [studyContent(), react(), tailwindcss()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
