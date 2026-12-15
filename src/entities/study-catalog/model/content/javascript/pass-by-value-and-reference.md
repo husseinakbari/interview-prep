@@ -1,6 +1,8 @@
-# JavaScript values and references
+# JavaScript values, references, and immutability
 
-JavaScript passes every argument by value. For an object, the copied value is a reference to the same object. This explains why a function can mutate an object the caller can see, while reassigning a parameter only changes its local binding.
+JavaScript passes every argument **by value**. For an object, the copied value is a reference to the same object. This explains why a function can mutate an object the caller can see, while reassigning a parameter only changes its local binding.
+
+An immutable update creates a new version while preserving the previous version. This lets callers keep using data they already hold.
 
 <!-- slide -->
 
@@ -43,7 +45,7 @@ console.log(Object.is(user, copy))    // false
 console.log(Object.is(user.name, copy.name)) // true
 ~~~
 
-For objects, arrays, and functions, `Object.is` tests identity. For strings like these names, it compares their values. React uses `Object.is` to compare each prop or dependency in its default memoization checks.
+For objects, arrays, and functions, `Object.is` **tests identity**. For strings like these names, it compares their values. React uses `Object.is` to compare each prop or dependency in its default memoization checks.
 
 <!-- slide -->
 
@@ -57,6 +59,42 @@ const copy = { ...original }
 copy.address.city = 'Rome'
 ~~~
 
-**Solution.** Yes. The spread creates a new outer object and copies the reference to `address`. To preserve the original, copy the changed level too, as in `{ ...original, address: { ...original.address, city: 'Rome' } }`.
+**Solution.** Yes. The spread creates a new outer object and **copies the reference** to `address`. To preserve the original, copy the changed level too, as in `{ ...original, address: { ...original.address, city: 'Rome' } }`.
 
-[Related deck on React memoization](/categories/react/react-memoization)
+<!-- slide -->
+
+## Can you sort and rename without mutation?
+
+~~~js
+const items = [
+  { id: 2, name: 'Tea' },
+  { id: 1, name: 'Coffee' },
+]
+~~~
+
+Return a list **ordered by ID** and rename item 2 to `Green tea`. Keep the original order and names intact. Which item can both arrays share?
+
+<!-- slide -->
+
+## Solution for the sorted list
+
+~~~js
+const sorted = items.toSorted((a, b) => a.id - b.id)
+const next = sorted.map(item =>
+  item.id === 2 ? { ...item, name: 'Green tea' } : item,
+)
+
+console.log(next.map(item => item.name))  // ['Coffee', 'Green tea']
+console.log(items.map(item => item.name)) // ['Tea', 'Coffee']
+console.log(next[0] === items[1])        // true
+~~~
+
+`toSorted` requires ES2023 support. It produces a **new array** and shares the item objects. The rename copies only item 2. Sharing the untouched item is called structural sharing. In older runtimes, sort a fresh copy with `[...items].sort(compare)`.
+
+<!-- slide -->
+
+## Do const and freeze prevent mutation?
+
+`const` **prevents rebinding** a variable. Its object can still be edited. `Object.freeze` blocks direct edits to an ordinary object's own properties. Nested objects can still be edited unless they are frozen too.
+
+Use `structuredClone` when you need an independent copy of supported data such as nested plain objects, arrays, and dates. It throws for functions and traverses the data being cloned. Copying the changed path preserves the identities of branches you can safely share. [Immutability in React state](/categories/react/state-immutability)

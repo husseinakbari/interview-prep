@@ -10,6 +10,8 @@ Prepdesk is a React and TypeScript interview-prep app. It uses Vite, React Route
 
 ## Study content
 
+- For catalog audits, category changes, deck ordering, moves, splits or merges, follow [organize-study-catalog](skills/organize-study-catalog/SKILL.md).
+
 - Put decks in `src/entities/study-catalog/model/content/<category>/`. Use a URL-friendly Markdown filename, an opening level-one heading, and `<!-- slide -->` on its own line between slides. Deck categories are registered in `src/entities/study-catalog/model/catalog.ts`.
 - Register challenges in `src/entities/study-catalog/model/code-challenges.ts`. Keep starter and solution files in its neighboring `challenges/` directory. Import both with `?highlight` so Vite generates Shiki tokens for the shared code block. For a plain-text starter snippet, keep the language extension before `.txt`, as in `array-challenge.starter.ts.txt`.
 

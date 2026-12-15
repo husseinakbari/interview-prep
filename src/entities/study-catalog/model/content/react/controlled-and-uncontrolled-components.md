@@ -1,6 +1,6 @@
-# Controlled, uncontrolled, stateless, and stateful React components
+# Controlled and uncontrolled React components
 
-These terms describe two kinds of ownership. Controlled and uncontrolled describe who owns a value. Stateless and stateful describe whether a component holds its own React state.
+These terms describe two kinds of ownership. Controlled and uncontrolled describe **who owns a value**. Stateless and stateful describe whether a component **holds its own React state**.
 
 <!-- slide -->
 
@@ -33,7 +33,7 @@ Typing `cat` updates React state and displays **3 characters**. Checkboxes use `
 
 ## What makes an input uncontrolled?
 
-The DOM keeps the current value. `defaultValue` sets the initial text, and `FormData` can read what the user entered at submit time.
+The **DOM keeps the current value**. `defaultValue` sets the initial text, and `FormData` can read what the user entered at submit time.
 
 ~~~jsx
 export default function SearchForm({ onSearch }) {
@@ -57,7 +57,7 @@ Replacing `cat` with `dog` and submitting calls `onSearch('dog')`. Checkboxes us
 
 ## Which component is stateful?
 
-A stateful component owns React state, such as a value from `useState` or `useReducer`. A stateless component can receive changing props and call a callback.
+A **stateful component** owns React state, such as a value from `useState` or `useReducer`. A stateless component can receive changing props and call a callback.
 
 ~~~jsx
 import { useState } from 'react'
@@ -84,7 +84,7 @@ export default function SearchPage() {
 
 ## How does this apply beyond form fields?
 
-An accordion can expose `open` and `onOpenChange` so its parent controls whether a panel is open. This lets a parent coordinate several panels.
+An accordion can expose `open` and `onOpenChange` so its **parent controls** whether a panel is open. This lets a parent coordinate several panels.
 
 The same feature can use an uncontrolled accordion whose own `useState` tracks the open panel, with `defaultOpen` as its initial value. That accordion is stateful. For custom components, identify who owns the specific value under discussion.
 
@@ -94,7 +94,7 @@ The same feature can use an uncontrolled accordion whose own `useState` tracks t
 
 **Question.** An input receives `value={profile?.name}`. The first render has no profile, then a request supplies a name. Why does React warn?
 
-**Solution.** The input starts uncontrolled because its value is `undefined`. A string later makes it controlled. Keep the value a string for the input's lifetime, such as `value={name ?? ''}`, and update it from `onChange`. Changing an uncontrolled input's `defaultValue` after mount does not replace the user's current text.
+**Solution.** The input **starts uncontrolled** because its value is `undefined`. A string later makes it controlled. Keep the value a string for the input's lifetime, such as `value={name ?? ''}`, and update it from `onChange`. Changing an uncontrolled input's `defaultValue` after mount does not replace the user's current text.
 
 <!-- slide -->
 
@@ -102,6 +102,6 @@ The same feature can use an uncontrolled accordion whose own `useState` tracks t
 
 **Question.** A search box starts by reading its value only on submit. The next version needs live filtering and a separate Clear button. Where should the value live?
 
-**Solution.** Put the query in the nearest parent that coordinates the field, results, and Clear button. Pass the query and change callback to the field, derive the filtered results from the query, and clear the field by setting that same state to an empty string.
+**Solution.** Put the query in the **nearest parent** that coordinates the field, results, and Clear button. Pass the query and change callback to the field, derive the filtered results from the query, and clear the field by setting that same state to an empty string.
 
 [React input reference](https://react.dev/reference/react-dom/components/input) · [Sharing state between components](https://react.dev/learn/sharing-state-between-components)

@@ -1,12 +1,12 @@
 # React refs and forwardRef
 
-A ref keeps a value across renders and lets React hand you a DOM node after commit. Use refs for imperative work such as focusing an input, measuring an element, or keeping a timer ID. Use state for values that drive rendered output.
+A ref keeps a value **across renders** and lets React hand you a **DOM node** after commit. Use refs for imperative work such as focusing an input, measuring an element, or keeping a timer ID. Use state for values that drive rendered output.
 
 <!-- slide -->
 
 ## When does a ref change?
 
-- `useRef(initialValue)` returns the same object on subsequent renders. Assigning to `ref.current` leaves the rendered output alone until React renders again for another reason.
+- `useRef(initialValue)` returns the **same object** on subsequent renders. Assigning to `ref.current` leaves the rendered output alone until React renders again for another reason.
 - When you pass the ref object to a DOM element, React sets `current` to the node during commit and clears it when the node is removed.
 - Access DOM refs in event handlers or effects. For example, a button click can call `inputRef.current?.focus()`.
 
@@ -42,7 +42,7 @@ export default function Search() {
 }
 ~~~
 
-Clicking the button moves focus to the input. In React 19, a function component can receive `ref` as a prop and attach it to the DOM node.
+Clicking the button **moves focus** to the input. In React 19, a function component can receive `ref` as a prop and attach it to the DOM node.
 
 <!-- slide -->
 
@@ -58,7 +58,7 @@ const SearchInput = forwardRef(function SearchInput(_props, ref) {
 })
 ~~~
 
-`forwardRef` receives the parent's ref as the render function's second argument. It still works in React 19 and is planned for deprecation in a future release. [React forwardRef reference](https://react.dev/reference/react/forwardRef)
+`forwardRef` receives the parent's ref as the render function's **second argument**. It still works in React 19 and is planned for deprecation in a future release. [React forwardRef reference](https://react.dev/reference/react/forwardRef)
 
 <!-- slide -->
 
@@ -80,4 +80,4 @@ function SearchInput({ ref }) {
 }
 ~~~
 
-In React 19, replace the original child with this version. The parent still calls `inputRef.current?.focus()`, and the ref now holds the custom handle. In React 18, receive the external ref through `forwardRef`. [React useImperativeHandle reference](https://react.dev/reference/react/useImperativeHandle)
+In React 19, replace the original child with this version. The parent still calls `inputRef.current?.focus()`, and the ref now holds the **custom handle**. In React 18, receive the external ref through `forwardRef`. [React useImperativeHandle reference](https://react.dev/reference/react/useImperativeHandle)

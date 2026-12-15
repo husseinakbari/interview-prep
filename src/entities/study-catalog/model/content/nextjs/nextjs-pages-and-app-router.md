@@ -1,6 +1,6 @@
 # Next.js Pages Router and App Router
 
-Next.js has two file-based routers. They map URLs to different file conventions and provide different APIs for layouts, data loading, and server endpoints.
+Next.js has two **file-based routers**. They map URLs to different file conventions and provide different APIs for layouts, data loading, and server endpoints.
 
 <!-- slide -->
 
@@ -14,13 +14,13 @@ Next.js has two file-based routers. They map URLs to different file conventions 
 | HTTP endpoint | `pages/api/products.js` | `app/api/products/route.js` |
 | Imperative navigation | `useRouter` from `next/router` | `useRouter` from `next/navigation` |
 
-Both routers support `Link` from `next/link`. In the App Router, use `usePathname` and `useSearchParams` for current URL state in Client Components.
+Both routers support `Link` from `next/link`. In the App Router, use `usePathname` and `useSearchParams` for **current URL state** in Client Components.
 
 <!-- slide -->
 
 ## How does Pages Router load data?
 
-- `getServerSideProps` runs on each request and returns props to the page.
+- `getServerSideProps` runs on **each request** and returns props to the page.
 - `getStaticProps` produces static props. Return `revalidate` to enable timed ISR.
 - `getStaticPaths` identifies dynamic paths to prerender with `getStaticProps`. Its fallback setting controls how paths outside that list are handled.
 
@@ -49,7 +49,7 @@ The request renders **Product 42**. A real page could use the ID for a database 
 
 ## How does App Router load data?
 
-Pages and layouts are Server Components by default. An async Server Component can read a database or fetch data on the server. Static or request-time behavior depends on request APIs and caching configuration.
+Pages and layouts are **Server Components by default**. An async Server Component can read a database or fetch data on the server. Static or request-time behavior depends on request APIs and caching configuration.
 
 The App Router uses `generateStaticParams` to list dynamic route parameters for prerendering. Use `loading.jsx` for a route-segment fallback and nested `layout.jsx` files for shared UI that can persist across navigation. [Layouts and pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
 
@@ -77,7 +77,7 @@ This uses the current async `params` API. With the conventional caching model an
 
 ## Where should the client boundary go?
 
-**Question.** A product page reads from a database and has a clickable favorite button. Which part needs `'use client'`?
+**Question.** A product page reads from a **database** and has a **clickable favorite button**. Which part needs `'use client'`?
 
 ~~~jsx
 // app/products/favorite.jsx
@@ -101,7 +101,7 @@ Import `Favorite` from the Server Component page. The page can read the database
 
 ## How do server endpoints differ?
 
-Pages Router API routes export a handler that works with `req` and `res`. App Router Route Handlers export named functions for HTTP methods and use web `Request` and `Response` APIs.
+Pages Router **API routes** export a handler that works with `req` and `res`. App Router Route Handlers export named functions for HTTP methods and use web `Request` and `Response` APIs.
 
 ~~~js
 // app/api/products/route.js
@@ -116,6 +116,6 @@ A GET request to `/api/products` returns the JSON array. Use a Route Handler for
 
 ## Can you migrate one route at a time?
 
-Yes. `pages/` and `app/` can coexist during migration when each URL has one owner. For a product route, move shared UI into layouts, move data fetching into Server Components or server-side helpers, and keep interactive pieces behind a client boundary.
+Yes. `pages/` and `app/` can coexist during migration when **each URL has one owner**. For a product route, move shared UI into layouts, move data fetching into Server Components or server-side helpers, and keep interactive pieces behind a client boundary.
 
 Verify the URL, the data freshness, and the loading behavior after the move. Choose rendering and caching based on the feature's needs. [App Router migration guide](https://nextjs.org/docs/app/guides/migrating/app-router-migration)

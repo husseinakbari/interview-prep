@@ -1,20 +1,20 @@
 # CSS Modules
 
-CSS Modules let you write component styles using local class names. A build tool turns each local name into a generated name and exports a mapping that your component uses.
+CSS Modules let you write component styles using **local class names**. A build tool turns each local name into a generated name and exports a mapping that your component uses.
 
 <!-- slide -->
 
 ## What happens at build time?
 
-In Vite, the `.module.css` suffix enables CSS Modules. An import such as `import styles from './Button.module.css'` provides the class-name mapping.
+In Vite, the `.module.css` suffix enables CSS Modules. An import such as `import styles from './Button.module.css'` provides the **class-name mapping**.
 
-If the file defines `.button`, the tool might emit `._button_ab12` and map `styles.button` to `"_button_ab12"`. The browser applies the generated stylesheet through the normal CSS cascade.
+If the file defines `.button`, the tool might emit `._button_ab12` and map `styles.button` to `"_button_ab12"`. The browser applies the generated stylesheet through the **normal CSS cascade**.
 
 <!-- slide -->
 
 ## Predict the styles
 
-**Question.** Two components each define `.label` in their own CSS Module. The badge sets it to green and the notice sets it to maroon. What happens when both components render on the same page?
+**Question.** Two components each define `.label` in their **own CSS Module**. The badge sets it to green and the notice sets it to maroon. What happens when both components render on the same page?
 
 <!-- slide -->
 
@@ -52,7 +52,7 @@ Each import supplies a different generated class. **Ready** is green and **Overd
 
 **Question.** A badge uses its module class and a global utility. Both rules have the same specificity, origin, importance, and layer. Which text color wins?
 
-**Solution.** The rule that appears later in the final stylesheet wins. The generated module class has ordinary class specificity. Inheritance also works as usual, so a badge can inherit a global theme's custom properties.
+**Solution.** The rule that **appears later** in the final stylesheet wins. The generated module class has ordinary class specificity. Inheritance also works as usual, so a badge can inherit a global theme's custom properties.
 
 <!-- slide -->
 
@@ -67,12 +67,12 @@ Each import supplies a different generated class. **Ready** is green and **Overd
 }
 ~~~
 
-Apply `styles.panel` to the wrapper. The build tool renames `.panel` and keeps `.calendar-day` literal. Only matching descendants of that wrapper get the rule.
+Apply `styles.panel` to the wrapper. The build tool renames `.panel` and keeps `.calendar-day` literal. Only **matching descendants** of that wrapper get the rule.
 
 <!-- slide -->
 
 ## When would you use CSS Modules?
 
-Use them when components need their own class names and the team wants to keep styles in CSS files. Share design tokens through custom properties and keep app-wide styles, such as a reset, in a global stylesheet.
+Use them when components need their own class names and the team wants to keep styles in CSS files. Share design tokens through custom properties and keep app-wide styles, such as a reset, in a **global stylesheet**.
 
-For a button variant, combine the module's base and variant classes on the same element. Use DevTools to inspect the generated classes if two rules overlap. [Vite CSS Modules](https://vite.dev/guide/features.html#css-modules)
+For a button variant, combine the module's **base and variant classes** on the same element. Use DevTools to inspect the generated classes if two rules overlap. [Vite CSS Modules](https://vite.dev/guide/features.html#css-modules)

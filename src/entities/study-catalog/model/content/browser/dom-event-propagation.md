@@ -1,6 +1,6 @@
 # Event delegation, bubbling, and capturing
 
-DOM events travel along a path. Learn which listeners run during a click, how one listener can handle a whole list, and when to stop propagation or cancel a browser action.
+DOM events travel along a **path**. Learn which listeners run during a click, how one listener can handle a whole list, and when to stop propagation or cancel a browser action.
 
 <!-- slide -->
 
@@ -18,7 +18,7 @@ Think of the path as `document → list → button → list → document`.
 
 ## Predict the listener order
 
-Assume a button is inside `#list`. What logs when the button is clicked?
+Assume a button is inside `#list`. What logs when the **button is clicked**?
 
 ~~~js
 const list = document.querySelector('#list')
@@ -47,7 +47,7 @@ In the list's listeners, `event.target` is the button and `event.currentTarget` 
 
 ## Delegate clicks in a dynamic list
 
-**Question.** A list can add rows after page load. Each row has a remove button that can contain an icon or a span. How can one listener on the list remove the correct row?
+**Question.** A list can add rows **after page load**. Each row has a remove button that can contain an icon or a span. How can one listener on the list remove the correct row?
 
 <!-- slide -->
 
@@ -69,7 +69,7 @@ list.addEventListener('click', (event) => {
 })
 ~~~
 
-`closest()` finds the button even when its icon was clicked. The containment checks keep the action within the list. New rows work as soon as they're inserted because their clicks bubble to the existing listener.
+`closest()` finds the button even when its icon was clicked. The **containment checks** keep the action within the list. New rows work as soon as they're inserted because their **clicks bubble** to the existing listener.
 
 <!-- slide -->
 
@@ -77,15 +77,15 @@ list.addEventListener('click', (event) => {
 
 | Method | Effect |
 | --- | --- |
-| `stopPropagation()` | Stops the event from moving further along its path. Other listeners for the current phase on the same element can still run. |
-| `stopImmediatePropagation()` | Also stops remaining listeners on the current element. |
-| `preventDefault()` | Cancels a cancelable browser action when called from a non-passive listener. The event can still propagate. |
+| `stopPropagation()` | Stops the event from **moving further along its path**. Other listeners for the current phase on the same element can still run. |
+| `stopImmediatePropagation()` | Also stops **remaining listeners** on the current element. |
+| `preventDefault()` | Cancels a **cancelable browser action** when called from a non-passive listener. The event can still propagate. |
 
 <!-- slide -->
 
 ## What happens when you click the link?
 
-Assume `#card` contains an ordinary link with `href="/details"`. Predict whether the card logs the click and whether the browser follows the link. Then swap the method on the marked line and predict again.
+Assume `#card` contains an **ordinary link** with `href="/details"`. Predict whether the card logs the click and whether the browser follows the link. Then swap the method on the marked line and predict again.
 
 ~~~js
 const card = document.querySelector('#card')
@@ -107,7 +107,7 @@ link.addEventListener('click', (event) => {
 | `stopPropagation()` | No | Yes |
 | Both methods | No | No |
 
-Following the link is a browser default action. The card's listener depends on the event bubbling to the card. A capture listener on the card would already have run before either method is called at the link.
+Following the link is a **browser default action**. The card's listener depends on the **event bubbling** to the card. A capture listener on the card would already have run before either method is called at the link.
 
 <!-- slide -->
 
@@ -115,7 +115,7 @@ Following the link is a browser default action. The card's listener depends on t
 
 **Question.** How would you log focus changes for inputs added inside a form?
 
-**Solution.** Listen for the bubbling `focusin` event on the form, or listen for `focus` with `{ capture: true }`. A default listener for `focus` on the form only runs for focus targeted at the form itself because `focus` stays out of the bubble phase.
+**Solution.** Listen for the **bubbling** `focusin` event on the form, or listen for `focus` with `{ capture: true }`. A default listener for `focus` on the form only runs for focus targeted at the form itself because `focus` stays out of the bubble phase.
 
 ~~~js
 const form = document.querySelector('form')

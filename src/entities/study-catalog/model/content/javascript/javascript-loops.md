@@ -1,6 +1,6 @@
 # JavaScript loops and iteration
 
-JavaScript can repeat a block, enumerate object properties, or consume values from a sequence. Choose the loop based on what you need to visit, when you need to stop, and whether values arrive asynchronously.
+JavaScript can repeat a block, **enumerate object properties**, or **consume values** from a sequence. Choose the loop based on what you need to visit, when you need to stop, and whether values arrive asynchronously.
 
 <!-- slide -->
 
@@ -8,7 +8,7 @@ JavaScript can repeat a block, enumerate object properties, or consume values fr
 
 | Statement | When to use it |
 | --- | --- |
-| `for` | You need an index, a custom step, or a counter with a clear start and end. |
+| `for` | You need an **index**, a custom step, or a counter with a clear start and end. |
 | `while` | You keep working while a condition holds. The body may run zero times. |
 | `do...while` | You attempt the work once before testing whether to repeat it. |
 
@@ -18,7 +18,7 @@ JavaScript can repeat a block, enumerate object properties, or consume values fr
 
 ## What does `for...in` visit?
 
-`for...in` visits enumerable string property names on an object, including inherited ones. Array indices appear as strings, and extra enumerable properties can appear too.
+`for...in` visits **enumerable string property names** on an object, including inherited ones. Array indices appear as strings, and extra enumerable properties can appear too.
 
 For an object's own enumerable string keys, use `Object.keys(object)`. Use `Object.values(object)` for values or `Object.entries(object)` for key-value pairs. When filtering inside `for...in`, use `Object.hasOwn(object, key)` to check ownership.
 
@@ -26,7 +26,7 @@ For an object's own enumerable string keys, use `Object.keys(object)`. Use `Obje
 
 ## What does `for...of` visit?
 
-`for...of` consumes values from an iterable through its `Symbol.iterator` method. Arrays yield elements, strings yield Unicode code points, sets yield members, and maps yield `[key, value]` pairs.
+`for...of` consumes values from an **iterable** through its `Symbol.iterator` method. Arrays yield elements, strings yield Unicode code points, sets yield members, and maps yield `[key, value]` pairs.
 
 A plain object needs an iterable such as `Object.entries(object)`. Use `array.entries()` when you need the index and value in the same loop. Breaking early closes the iterator when it provides a `return()` method, which lets generators run cleanup in a `finally` block.
 
@@ -34,7 +34,7 @@ A plain object needs an iterable such as `Object.entries(object)`. Use `array.en
 
 ## Practice predicting keys and values
 
-What does each log show? The second array slot is a hole.
+What does each log show? The second array slot is a **hole**.
 
 ~~~js
 const items = ['A', , 'C']
@@ -60,7 +60,7 @@ Assuming the standard array prototype, the output is equivalent to:
 ['A', undefined, 'C']
 ~~~
 
-`for...in` sees the two assigned indices and the enumerable `note` property. The array iterator visits every position up to its length, so the hole produces `undefined`. It ignores the extra named property.
+`for...in` sees the two **assigned indices** and the enumerable `note` property. The array iterator visits **every position** up to its length, so the hole produces `undefined`. It ignores the extra named property.
 
 <!-- slide -->
 
@@ -73,13 +73,13 @@ Assuming the standard array prototype, the output is equivalent to:
 | `find`, `some`, or `every` | Stop as soon as the answer is known. |
 | `reduce` | Accumulate a single result, such as a total. |
 
-`forEach` has no normal early exit and ignores promises returned by the callback. Use `for...of` with `await` for one-at-a-time work, or `Promise.all(items.map(work))` when independent async operations can run together.
+`forEach` has **no normal early exit** and **ignores promises** returned by the callback. Use `for...of` with `await` for one-at-a-time work, or `Promise.all(items.map(work))` when independent async operations can run together.
 
 <!-- slide -->
 
 ## What is `for await...of` for?
 
-`for await...of` consumes an async iterable, awaiting each next result before running the body. It fits streams, paginated results exposed through an async generator, or any source that produces items over time. It can also consume synchronous iterables and unwrap promised values they yield.
+`for await...of` consumes an **async iterable**, awaiting each next result before running the body. It fits streams, paginated results exposed through an async generator, or any source that produces items over time. It can also consume synchronous iterables and unwrap promised values they yield.
 
 An array of promises may already have started its work when the loop begins. To start operations one at a time, invoke and await each operation inside a `for...of` loop.
 
@@ -87,7 +87,7 @@ An array of promises may already have started its work when the loop begins. To 
 
 ## Practice consuming an async sequence
 
-Assume a JavaScript module with top-level `await`. What gets logged if the consumer only needs the first page?
+Assume a JavaScript module with top-level `await`. What gets logged if the consumer only needs the **first page**?
 
 ~~~js
 async function* pages() {
@@ -107,7 +107,7 @@ for await (const page of pages()) {
 
 ## Solution for the async sequence
 
-The logs are `load 1` followed by `show 1`. The async generator runs on demand. The consumer waits for the first value, then `break` closes the iterator before the generator reaches page 2.
+The logs are `load 1` followed by `show 1`. The async generator runs **on demand**. The consumer waits for the first value, then `break` closes the iterator before the generator reaches page 2.
 
 In an API client, put each page fetch before its corresponding `yield` to preserve this behavior. If the code starts every fetch up front, leaving the loop early does not cancel requests that have already started.
 
@@ -115,7 +115,7 @@ In an API client, put each page fetch before its corresponding `yield` to preser
 
 ## What do modern iterator helpers add?
 
-ES2025 iterator helpers such as `map`, `filter`, and `take` let you process a synchronous iterator lazily. Methods such as `toArray` consume it. This lets you stop after the results you need and avoid intermediate arrays.
+ES2025 **iterator helpers** such as `map`, `filter`, and `take` let you process a synchronous iterator lazily. Methods such as `toArray` consume it. This lets you stop after the results you need and avoid intermediate arrays.
 
 ~~~js
 const ids = new Set([1, 2, 3, 4])

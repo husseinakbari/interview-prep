@@ -1,6 +1,6 @@
 # React keys and component identity
 
-A key helps React match a child in the previous render to a child in the next render. Stable keys let state follow the right item when a list changes. Changing a key gives React a new component identity.
+A key helps React match a child in the previous render to a child in the next render. **Stable keys** let state follow the right item when a list changes. Changing a key gives React a new **component identity**.
 
 <!-- slide -->
 
@@ -14,15 +14,15 @@ Keys must be unique **among siblings in the same list**. Each key should identif
 
 ## What happens when a key changes?
 
-React unmounts the old component and mounts a new one at that position, even when the component type stays the same. Local state resets, effect cleanup runs for the old instance, and the new instance sets up its effects. DOM state such as focus or an uncontrolled input's text can be lost when the DOM node is replaced.
+React unmounts the old component and mounts a new one at that position, even when the component type stays the same. **Local state resets**, effect cleanup runs for the old instance, and the new instance sets up its effects. DOM state such as focus or an uncontrolled input's text can be lost when the DOM node is replaced.
 
-For the same component type within the same parent, a stable key lets React preserve identity when a keyed child moves among siblings. A different component type also resets the subtree.
+For the same component type within the same parent, a stable key lets React **preserve identity** when a keyed child moves among siblings. A different component type also resets the subtree.
 
 <!-- slide -->
 
 ## Practice resetting a form
 
-**Question.** A chat composer keeps its draft in local state. Alice's draft should disappear when switching to Bob. What should the parent render?
+**Question.** A chat composer keeps its draft in local state. Alice's draft should disappear when **switching to Bob**. What should the parent render?
 
 <!-- slide -->
 
@@ -47,13 +47,13 @@ export default function Chat({ recipientId }) {
 }
 ~~~
 
-Typing a draft and rendering `Chat` again for the same recipient keeps the draft. Changing `recipientId` mounts a fresh composer with an empty draft. To restore each recipient's draft on return, store drafts in the parent by recipient ID.
+Typing a draft and rendering `Chat` again for the same recipient keeps the draft. Changing `recipientId` **mounts a fresh composer** with an empty draft. To restore each recipient's draft on return, store drafts in the parent by recipient ID.
 
 <!-- slide -->
 
 ## Practice choosing a list key
 
-**Question.** A list shows Alice followed by Bob. The user edits Alice's row, then the list reverses. Which row shows the edit if each row uses its array index as the key? Assume each row owns its draft.
+**Question.** A list shows Alice followed by Bob. The user edits Alice's row, then the list reverses. Which row shows the edit if each row uses its **array index** as the key? Assume each row owns its draft.
 
 ~~~jsx
 function People({ people }) {
@@ -67,7 +67,7 @@ function People({ people }) {
 
 ## Solution for the reordered list
 
-Bob shows Alice's draft. React keeps the row instance with key `0` and passes it Bob's props. Use a stable ID from the data so the row's draft follows the person.
+Bob shows Alice's draft. React keeps the row instance with key `0` and passes it Bob's props. Use a **stable ID** from the data so the row's draft follows the person.
 
 ~~~jsx
 function People({ people }) {

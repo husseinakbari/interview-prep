@@ -1,6 +1,11 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes, useParams } from 'react-router'
-import { categories, codeChallengeCategory, codeChallenges } from '@/entities/study-catalog'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router'
+import {
+  categories,
+  legacyDeckPaths,
+  codeChallengeCategory,
+  codeChallenges,
+} from '@/entities/study-catalog'
 import { CategoryPage, CodeChallengeCategoryPage } from '@/pages/category'
 import { CodeChallengePage } from '@/pages/code-challenge'
 import { LibraryPage } from '@/pages/library'
@@ -12,6 +17,10 @@ const DocumentPage = lazy(() => import('@/pages/document'))
 
 function CatalogRoute() {
   const { categorySlug, docSlug } = useParams()
+  const { search, hash } = useLocation()
+  const replacement = legacyDeckPaths.get(`${categorySlug}/${docSlug}`)
+  if (replacement)
+    return <Navigate replace to={{ pathname: `/categories/${replacement}`, search, hash }} />
   const category = categories.find((entry) => entry.slug === categorySlug)
   if (!category) return <NotFoundPage />
   if (!docSlug) return <CategoryPage category={category} />
