@@ -5,7 +5,7 @@ export const libraryWidth = `${pageWidth} max-w-[1200px]`
 export const detailPage = `${pageWidth} max-w-[1000px] pt-8 pb-[55px]`
 
 export const backLink =
-  'mb-5 inline-flex items-center gap-2 text-sm font-bold text-forest underline-offset-4 hover:underline'
+  'mb-5 inline-flex items-center gap-2 text-sm font-bold text-mint underline-offset-4 hover:underline'
 
 export const categoryIcon =
   'grid shrink-0 place-items-center rounded-[10px] bg-(--tint) text-(color:--accent)'

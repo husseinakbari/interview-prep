@@ -1,0 +1,4 @@
+function binarySearch(items: readonly number[], target: number): number {
+  // Use the middle value to narrow the search.
+  return -1
+}

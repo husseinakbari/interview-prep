@@ -1,0 +1,4 @@
+function searchRotatedArray(items: readonly number[], target: number): number {
+  // Find the sorted half before narrowing the search.
+  return -1
+}

@@ -21,22 +21,22 @@ function CategoryCard({
     <article className={palette}>
       <Link
         to={path}
-        className="group flex h-full flex-col rounded-[15px] border border-line bg-paper px-[17px] pt-[17px] transition-[border-color,box-shadow] duration-200 hover:border-[#b6cbbb] hover:shadow-[0_6px_15px_#1e3d2710] motion-reduce:transition-none min-[641px]:min-h-[186px] min-[1051px]:min-h-[207px]"
+        className="group flex h-full flex-col rounded-[15px] border border-line bg-surface px-[17px] pt-[17px] transition-[border-color,box-shadow] duration-200 hover:border-line-hover hover:shadow-[0_6px_15px_#0004] motion-reduce:transition-none min-[641px]:min-h-[186px] min-[1051px]:min-h-[207px]"
       >
         <div className="flex items-start justify-between gap-2">
           <span className={`${categoryIcon} size-[43px]`}>
             <Icon size={23} strokeWidth={1.85} aria-hidden />
           </span>
-          <span className="rounded-full border border-[#e5ebe2] px-2 py-1 text-[11px] font-[650] whitespace-nowrap text-[#536559]">
+          <span className="rounded-full border border-line px-2 py-1 text-[11px] font-[650] whitespace-nowrap text-mist">
             {count} {itemLabel}
             {count === 1 ? '' : 's'}
           </span>
         </div>
-        <h3 className="mt-3 font-display text-xl/[1.15] font-extrabold tracking-[-.038em] underline-offset-[3px] group-hover:text-forest group-hover:underline">
+        <h3 className="mt-3 font-display text-xl/[1.15] font-extrabold tracking-[-.038em] underline-offset-[3px] group-hover:text-mint group-hover:underline">
           {title}
         </h3>
         <p className="mt-[7px] mb-3 text-[13px]/[1.48] text-mist">{description}</p>
-        <span className="mt-auto flex min-h-12 items-center gap-2 border-t border-[#e8ede6] text-xs font-bold text-[#315a41]">
+        <span className="mt-auto flex min-h-12 items-center gap-2 border-t border-line text-xs font-bold text-mint">
           View {itemLabel}s
           <ArrowRight
             size={16}
@@ -52,22 +52,21 @@ function CategoryCard({
 export function LibraryPage() {
   return (
     <main className={`${libraryWidth} pt-[22px] pb-10 min-[641px]:pt-9 min-[641px]:pb-16`}>
-      <section className="relative isolate overflow-hidden rounded-2xl border border-[#dde7d8] bg-[linear-gradient(110deg,#edf2e8_22%,#e8f0e2_65%,#e4edde)] min-[641px]:flex min-[641px]:min-h-[357px] min-[641px]:items-center min-[641px]:rounded-[23px]">
+      <section className="relative isolate overflow-hidden rounded-2xl border border-line bg-linear-[110deg,#17271f_22%,#1d3529_65%,#244335] min-[641px]:flex min-[641px]:min-h-[357px] min-[641px]:items-center min-[641px]:rounded-[23px]">
         <div className="relative z-10 px-[21px] pt-[29px] min-[641px]:pt-[43px] min-[641px]:pr-0 min-[641px]:pb-11 min-[641px]:pl-[clamp(36px,5vw,66px)]">
-          <p className="mb-[17px] flex items-center gap-[9px] text-[11px] font-[750] tracking-[.13em] text-[#3d674d] uppercase">
-            <span className="size-[7px] rounded-full bg-[#4a8f64]" aria-hidden /> Interview
-            preparation
+          <p className="mb-[17px] flex items-center gap-[9px] text-[11px] font-[750] tracking-[.13em] text-mint uppercase">
+            <span className="size-[7px] rounded-full bg-mint" aria-hidden /> Interview preparation
           </p>
           <h1 className="font-display text-[clamp(36px,10.4vw,52px)] leading-[.99] font-extrabold tracking-[-.066em] min-[641px]:text-[clamp(43px,5vw,70px)]">
             Your interview
             <br />
-            prep library<span className="text-[#49845d]">.</span>
+            prep library<span className="text-mint">.</span>
           </h1>
-          <p className="mt-3.5 max-w-[375px] text-sm/[1.65] text-[#495e50] min-[641px]:mt-5 min-[641px]:text-base/[1.65]">
+          <p className="mt-3.5 max-w-[375px] text-sm/[1.65] text-mist min-[641px]:mt-5 min-[641px]:text-base/[1.65]">
             Pick a topic, open a deck, and practice explaining it in your own words.
           </p>
           <a
-            className="mt-[15px] inline-flex items-center justify-center gap-2.5 rounded-lg bg-forest px-[15px] py-3 text-[13px] font-bold text-[#f8fff8] hover:bg-[#183f2c] min-[641px]:mt-6"
+            className="mt-[15px] inline-flex items-center justify-center gap-2.5 rounded-lg bg-mint px-[15px] py-3 text-[13px] font-bold text-on-mint hover:bg-mint-hover min-[641px]:mt-6"
             href="#categories"
           >
             Explore categories <ArrowDown size={16} aria-hidden />

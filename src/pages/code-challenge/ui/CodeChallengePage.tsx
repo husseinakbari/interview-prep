@@ -18,17 +18,17 @@ export function CodeChallengePage({ challenge }: { challenge: CodeChallenge }) {
         <ArrowLeft size={17} aria-hidden /> {codeChallengeCategory.title}
       </Link>
       <h1 className={categoryHeading}>{title}</h1>
-      <article className="mt-5 rounded-[15px] border border-line bg-paper p-4 min-[641px]:p-6">
+      <article className="mt-5 rounded-[15px] border border-line bg-surface p-4 min-[641px]:p-6">
         <p className="mt-3 max-w-[72ch] text-sm/relaxed text-mist">{question}</p>
         <p className="mt-2 max-w-[72ch] text-sm/relaxed text-mist">{resultFormat}</p>
 
-        <dl className="my-5 grid gap-3 rounded-lg bg-[#edf3eb] p-4 text-sm">
+        <dl className="my-5 grid gap-3 rounded-lg bg-surface-raised p-4 text-sm">
           <div>
-            <dt className="mb-1 font-bold text-forest">Example input</dt>
+            <dt className="mb-1 font-bold text-mint">Example input</dt>
             <dd className="break-words font-mono">{input}</dd>
           </div>
           <div>
-            <dt className="mb-1 font-bold text-forest">Expected output</dt>
+            <dt className="mb-1 font-bold text-mint">Expected output</dt>
             <dd className="font-mono">{output}</dd>
           </div>
         </dl>
@@ -39,7 +39,7 @@ export function CodeChallengePage({ challenge }: { challenge: CodeChallenge }) {
           </h2>
           <button
             type="button"
-            className="rounded-lg bg-forest px-4 py-2 text-sm font-bold text-white hover:bg-[#183f2c]"
+            className="rounded-lg bg-mint px-4 py-2 text-sm font-bold text-on-mint hover:bg-mint-hover"
             aria-controls={`${slug}-code`}
             onClick={() => setSolutionVisible((visible) => !visible)}
           >

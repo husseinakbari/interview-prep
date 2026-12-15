@@ -1,0 +1,4 @@
+function lowerBound(items: readonly number[], target: number): number {
+  // Find the leftmost index where the target can be inserted.
+  return 0
+}

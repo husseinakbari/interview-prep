@@ -1,4 +1,4 @@
-import { Atom, Braces, MessagesSquare, Network } from 'lucide-react'
+import { Atom, Braces, MessagesSquare, Network, TestTubeDiagonal } from 'lucide-react'
 import type { StudyMarkdown } from '@/shared/lib'
 
 const markdownFiles = import.meta.glob<StudyMarkdown>('./content/*/*.md', {
@@ -10,28 +10,35 @@ const markdownFiles = import.meta.glob<StudyMarkdown>('./content/*/*.md', {
 export const categories = [
   {
     slug: 'javascript',
-    palette: '[--accent:#79500d] [--tint:#f6ecd2]',
+    palette: '[--accent:#f5ce83] [--tint:#3c3020]',
     title: 'JavaScript',
     description: 'Language fundamentals, async code, and the browser runtime.',
     icon: Braces,
   },
   {
     slug: 'react',
-    palette: '[--accent:#326184] [--tint:#e5eef7]',
+    palette: '[--accent:#a5d7fa] [--tint:#263947]',
     title: 'React',
     description: 'Components, hooks, and how React updates the UI.',
     icon: Atom,
   },
   {
+    slug: 'testing',
+    palette: '[--accent:#92ded3] [--tint:#203e39]',
+    title: 'Testing',
+    description: 'Unit, component, and browser tests for JavaScript and React.',
+    icon: TestTubeDiagonal,
+  },
+  {
     slug: 'system-design',
-    palette: '[--accent:#486341] [--tint:#e6eedf]',
+    palette: '[--accent:#acdc9d] [--tint:#2b402c]',
     title: 'System Design',
     description: 'Architecture, scaling, and trade-offs to talk through.',
     icon: Network,
   },
   {
     slug: 'behavioral',
-    palette: '[--accent:#72507d] [--tint:#f0e7f2]',
+    palette: '[--accent:#e6b9f1] [--tint:#3e2e45]',
     title: 'Behavioral',
     description: 'Real examples of collaboration, ownership, and growth.',
     icon: MessagesSquare,

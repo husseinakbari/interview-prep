@@ -1,0 +1,4 @@
+function linearSearch(items: readonly number[], target: number): number {
+  // Scan the array for the first match.
+  return -1
+}

@@ -9,10 +9,10 @@ const markdownStyles = `
   [&_h2]:mb-[.35em] [&_h2]:font-display [&_h2]:leading-[1.12] [&_h2]:font-extrabold [&_h2]:tracking-[-.052em]
   [&_h3]:font-[750] [&_h4]:font-[750]
   [&_ul]:list-disc [&_ol]:list-decimal [&_ul]:pl-[1.25em] [&_ol]:pl-[1.25em] [&_li+li]:mt-[.22em]
-  [&_a]:text-forest [&_a]:underline
+  [&_a]:text-mint [&_a]:underline
   [&_blockquote]:border-l-4 [&_blockquote]:border-(--accent) [&_blockquote]:pl-[.75em]
-  [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-[#e8f1e6] [&_:not(pre)>code]:px-[.2em]
-  [&_:not(pre)>code]:text-[.89em] [&_:not(pre)>code]:text-[#1b4e35]
+  [&_:not(pre)>code]:rounded-sm [&_:not(pre)>code]:bg-surface-raised [&_:not(pre)>code]:px-[.2em]
+  [&_:not(pre)>code]:text-[.89em] [&_:not(pre)>code]:text-mint
   [&_img]:max-h-[295px] [&_img]:object-contain
   [&_:is(th,td)]:border [&_:is(th,td)]:border-line [&_:is(th,td)]:px-[.4em] [&_:is(th,td)]:py-[.15em]
 `
@@ -36,7 +36,7 @@ export default function StudySlide({
     : '[&_h2]:text-[1.7em] @max-[541px]:[&_h2]:text-[1.5em]'
 
   return (
-    <section className="h-full bg-[#fcfdf9] p-0 text-ink">
+    <section className="h-full bg-surface p-0 text-ink">
       <div
         className={`${openingStyle} size-full overflow-auto border-t-[10px] border-(--tint) px-[62px] py-11 font-sans text-[20px]/[1.46] @max-[541px]:px-[41px] @max-[541px]:py-[33px] @max-[541px]:text-[32px]/[1.28]`}
       >

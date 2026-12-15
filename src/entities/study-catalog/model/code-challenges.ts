@@ -7,6 +7,8 @@ import arrayChallengeStarter from './challenges/array-challenge.starter.ts.txt?h
 import arrayChallengeSolution from './challenges/array-challenge.ts?highlight'
 import balloonStarter from './challenges/balloon.starter.ts.txt?highlight'
 import balloonSolution from './challenges/balloon.ts?highlight'
+import binarySearchStarter from './challenges/binary-search.starter.ts.txt?highlight'
+import binarySearchSolution from './challenges/binary-search.ts?highlight'
 import bubbleSortStarter from './challenges/bubble-sort.starter.ts.txt?highlight'
 import bubbleSortSolution from './challenges/bubble-sort.ts?highlight'
 import charCountStarter from './challenges/char-count.starter.ts.txt?highlight'
@@ -21,6 +23,12 @@ import factorialStarter from './challenges/factorial.starter.ts.txt?highlight'
 import factorialSolution from './challenges/factorial.ts?highlight'
 import fibonacciStarter from './challenges/fibonacci.starter.ts.txt?highlight'
 import fibonacciSolution from './challenges/fibonacci.ts?highlight'
+import insertionSortStarter from './challenges/insertion-sort.starter.ts.txt?highlight'
+import insertionSortSolution from './challenges/insertion-sort.ts?highlight'
+import linearSearchStarter from './challenges/linear-search.starter.ts.txt?highlight'
+import linearSearchSolution from './challenges/linear-search.ts?highlight'
+import lowerBoundStarter from './challenges/lower-bound.starter.ts.txt?highlight'
+import lowerBoundSolution from './challenges/lower-bound.ts?highlight'
 import makeObjectStarter from './challenges/make-object.starter.ts.txt?highlight'
 import makeObjectSolution from './challenges/make-object.ts?highlight'
 import mathChallengeStarter from './challenges/math-challenge.starter.ts.txt?highlight'
@@ -37,12 +45,16 @@ import quickSortStarter from './challenges/quick-sort.starter.ts.txt?highlight'
 import quickSortSolution from './challenges/quick-sort.ts?highlight'
 import removeDuplicatesStarter from './challenges/remove-duplicates.starter.ts.txt?highlight'
 import removeDuplicatesSolution from './challenges/remove-duplicates.ts?highlight'
+import searchRotatedArrayStarter from './challenges/search-rotated-array.starter.ts.txt?highlight'
+import searchRotatedArraySolution from './challenges/search-rotated-array.ts?highlight'
+import selectionSortStarter from './challenges/selection-sort.starter.ts.txt?highlight'
+import selectionSortSolution from './challenges/selection-sort.ts?highlight'
 import throttleStarter from './challenges/throttle.starter.ts.txt?highlight'
 import throttleSolution from './challenges/throttle.ts?highlight'
 
 export const codeChallengeCategory = {
   path: '/categories/code-challenge',
-  palette: '[--accent:#78513b] [--tint:#f6e8df]',
+  palette: '[--accent:#f4b99e] [--tint:#422e28]',
   title: 'Code Challenge',
   description: 'Practice coding interview problems and reveal a worked solution.',
   icon: CodeXml,
@@ -263,6 +275,56 @@ export const codeChallenges = [
     solution: fibonacciSolution,
   },
   {
+    slug: 'linear-search',
+    title: 'Linear Search',
+    language: 'typescript',
+    question:
+      'Scan an unsorted array of numbers from left to right to find the first occurrence of a target in O(n) time.',
+    resultFormat: 'Return the zero-based index of the first match, or -1 if the target is absent.',
+    input: 'linearSearch([8, 3, 5, 3], 3)',
+    output: '1',
+    starterCode: linearSearchStarter,
+    solution: linearSearchSolution,
+  },
+  {
+    slug: 'binary-search',
+    title: 'Binary Search',
+    language: 'typescript',
+    question:
+      'Find a target in an ascending array of numbers in O(log n) time by halving the search range at each step.',
+    resultFormat:
+      'Return the zero-based index of any matching element, or -1 if the target is absent.',
+    input: 'binarySearch([-4, 0, 3, 7, 12], 7)',
+    output: '3',
+    starterCode: binarySearchStarter,
+    solution: binarySearchSolution,
+  },
+  {
+    slug: 'lower-bound',
+    title: 'Lower Bound',
+    language: 'typescript',
+    question:
+      'Use binary search to find the first element greater than or equal to a target in an ascending array of numbers. The array can contain duplicates.',
+    resultFormat:
+      'Return the zero-based index of that element, or the array length if every element is smaller than the target.',
+    input: 'lowerBound([1, 3, 3, 3, 7], 3)',
+    output: '1',
+    starterCode: lowerBoundStarter,
+    solution: lowerBoundSolution,
+  },
+  {
+    slug: 'search-rotated-array',
+    title: 'Search in a Rotated Sorted Array',
+    language: 'typescript',
+    question:
+      'An ascending array of distinct numbers may have been rotated at an unknown index. Find a target in O(log n) time.',
+    resultFormat: 'Return the zero-based index in the given array, or -1 if the target is absent.',
+    input: 'searchRotatedArray([4, 5, 6, 7, 0, 1, 2], 0)',
+    output: '4',
+    starterCode: searchRotatedArrayStarter,
+    solution: searchRotatedArraySolution,
+  },
+  {
     slug: 'bubble-sort',
     title: 'Bubble Sort',
     language: 'typescript',
@@ -273,6 +335,30 @@ export const codeChallenges = [
     output: '[1, 1, 2, 4, 5]',
     starterCode: bubbleSortStarter,
     solution: bubbleSortSolution,
+  },
+  {
+    slug: 'insertion-sort',
+    title: 'Insertion Sort',
+    language: 'typescript',
+    question:
+      'Sort an array of numbers in ascending order by inserting each value into the sorted prefix. Shift larger values one position to the right to make room.',
+    resultFormat: 'Update and return the input array. Preserve duplicates.',
+    input: 'insertionSort([5, 1, 4, 2, 1])',
+    output: '[1, 1, 2, 4, 5]',
+    starterCode: insertionSortStarter,
+    solution: insertionSortSolution,
+  },
+  {
+    slug: 'selection-sort',
+    title: 'Selection Sort',
+    language: 'typescript',
+    question:
+      'Sort an array of numbers in ascending order by repeatedly finding the smallest value in the unsorted suffix and swapping it into the next position.',
+    resultFormat: 'Update and return the input array. Preserve duplicates.',
+    input: 'selectionSort([5, 1, 4, 2, 1])',
+    output: '[1, 1, 2, 4, 5]',
+    starterCode: selectionSortStarter,
+    solution: selectionSortSolution,
   },
   {
     slug: 'quick-sort',

@@ -56,7 +56,7 @@ function CategoryListPage({
                 <li key={item.path}>
                   <Link
                     to={item.path}
-                    className="flex items-center gap-[15px] rounded-xl border border-line bg-paper p-4 hover:border-[#a9c2b0]"
+                    className="flex items-center gap-[15px] rounded-xl border border-line bg-surface p-4 hover:border-line-hover"
                   >
                     <span className={`${categoryIcon} size-[43px]`}>
                       <ItemIcon size={20} aria-hidden />
@@ -111,7 +111,7 @@ export function CodeChallengeCategoryPage() {
           href={bigOComplexityChart}
           target="_blank"
           rel="noreferrer"
-          className="block overflow-hidden rounded-xl border border-line bg-paper hover:border-[#a9c2b0]"
+          className="block overflow-hidden rounded-xl border border-line bg-surface hover:border-line-hover"
         >
           <img
             src={bigOComplexityChart}

@@ -1,0 +1,4 @@
+function insertionSort(items: number[]): number[] {
+  // Insert each value into the sorted prefix.
+  return items
+}

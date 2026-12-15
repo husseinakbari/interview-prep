@@ -7,7 +7,7 @@ export function SectionHeading({ id, title, count }: { id: string; title: string
       >
         {title}
       </h2>
-      <span className="shrink-0 text-[12px] font-[550] text-[#5c6e61] min-[641px]:text-[13px]">
+      <span className="shrink-0 text-[12px] font-[550] text-mist min-[641px]:text-[13px]">
         {count}
       </span>
     </div>

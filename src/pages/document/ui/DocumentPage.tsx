@@ -9,11 +9,11 @@ import { backLink, detailPage } from '@/shared/ui'
 import StudySlide from './StudySlide'
 
 const fullscreenButton =
-  'inline-flex items-center justify-center gap-2.5 rounded-lg border border-line bg-paper px-[11px] py-2 text-[13px] font-bold text-forest hover:bg-[#eaf2e8]'
+  'inline-flex items-center justify-center gap-2.5 rounded-lg border border-line bg-surface px-[11px] py-2 text-[13px] font-bold text-mint hover:bg-surface-hover'
 const navButton =
-  'inline-flex min-h-9 items-center justify-center gap-[5px] rounded-[7px] border border-[#dbe6da] px-[9px] text-[13px] font-bold text-forest enabled:hover:bg-[#eaf2e8] disabled:opacity-[.42]'
+  'inline-flex min-h-9 items-center justify-center gap-[5px] rounded-[7px] border border-line px-[9px] text-[13px] font-bold text-mint enabled:hover:bg-surface-hover disabled:opacity-[.42]'
 const keyboardKey = 'inline-block rounded border border-line px-1 py-px'
-const errorMessage = 'mb-2 text-[13px] text-[#8d3b26]'
+const errorMessage = 'mb-2 text-[13px] text-danger'
 
 export default function DocumentPage({ category, doc }: { category: Category; doc: StudyDoc }) {
   const viewer = useRef<HTMLDivElement>(null)
@@ -149,12 +149,12 @@ export default function DocumentPage({ category, doc }: { category: Category; do
         </p>
       )}
       <div
-        className={`overflow-hidden bg-paper ${fullscreen ? 'flex flex-col' : 'rounded-[15px] border border-[#d7e3d7]'}`}
+        className={`overflow-hidden bg-surface ${fullscreen ? 'flex flex-col' : 'rounded-[15px] border border-line'}`}
         ref={viewer}
         aria-label="Presentation"
       >
         <div className={`@container ${fullscreen ? 'min-h-0 flex-1' : 'aspect-video'}`}>
-          <div className="reveal size-full bg-[#182b24]" ref={stage}>
+          <div className="reveal size-full bg-canvas" ref={stage}>
             <div className="slides text-left">
               {doc.slides.map((markdown, index) => (
                 <StudySlide
@@ -168,7 +168,7 @@ export default function DocumentPage({ category, doc }: { category: Category; do
             </div>
           </div>
         </div>
-        <div className="relative flex items-center justify-center gap-2.5 border-t border-[#e3eae1] px-[13px] py-[9px]">
+        <div className="relative flex items-center justify-center gap-2.5 border-t border-line px-[13px] py-[9px]">
           <span className="absolute left-[13px] hidden text-[11px] text-mist min-[641px]:inline">
             <kbd className={keyboardKey}>←</kbd> <kbd className={keyboardKey}>→</kbd> to navigate
           </span>

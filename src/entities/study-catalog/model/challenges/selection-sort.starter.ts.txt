@@ -1,0 +1,4 @@
+function selectionSort(items: number[]): number[] {
+  // Select the smallest remaining value for each position.
+  return items
+}
