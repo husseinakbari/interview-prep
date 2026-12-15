@@ -1,4 +1,4 @@
-import { Atom, Braces, MessagesSquare, Network, TestTubeDiagonal } from 'lucide-react'
+import { Atom, Braces, MessagesSquare, Network, Paintbrush, TestTubeDiagonal } from 'lucide-react'
 import type { StudyMarkdown } from '@/shared/lib'
 
 const markdownFiles = import.meta.glob<StudyMarkdown>('./content/*/*.md', {
@@ -21,6 +21,13 @@ export const categories = [
     title: 'React',
     description: 'Components, hooks, and how React updates the UI.',
     icon: Atom,
+  },
+  {
+    slug: 'css',
+    palette: '[--accent:#f2afd1] [--tint:#442c3c]',
+    title: 'CSS',
+    description: 'Styling, layout, and the cascade.',
+    icon: Paintbrush,
   },
   {
     slug: 'testing',

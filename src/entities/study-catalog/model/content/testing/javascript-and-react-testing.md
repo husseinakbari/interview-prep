@@ -349,9 +349,9 @@ test('GET /api/users/1 returns a user', async ({ request }) => {
 
 <!-- slide -->
 
-## End-to-end test
+## End-to-end test with Playwright
 
-Playwright runs a user flow in a real browser. This example assumes the app has a products page and a cart with one seeded product. Cypress can test the same flow.
+Playwright runs a user flow in a real browser. This example assumes the app has a products page and a cart with one seeded product.
 
 ~~~js
 import { expect, test } from '@playwright/test'
@@ -367,7 +367,29 @@ test('adds a product to the cart', async ({ page }) => {
 
 <!-- slide -->
 
-## Browser component test
+## End-to-end test with Cypress
+
+How would you test the checkout confirmation with a predictable API response? Assume the cart contains an item and placing the order sends `POST /api/orders`.
+
+~~~js
+it('shows confirmation after checkout', () => {
+  cy.intercept('POST', '/api/orders', {
+    statusCode: 201,
+    body: { id: 'order-1' },
+  }).as('createOrder')
+
+  cy.visit('/cart')
+  cy.contains('button', 'Place order').click()
+  cy.wait('@createOrder')
+  cy.contains('Order confirmed').should('be.visible')
+})
+~~~
+
+The intercept stubs the API. Waiting on its alias ties the test to the request, and Cypress retries the UI assertion until the confirmation appears. Save this under `cypress/e2e/` and run `npx cypress run` with the app running and Cypress `baseUrl` configured.
+
+<!-- slide -->
+
+## React component test with Cypress
 
 Cypress Component Testing mounts React in a real browser. Once Cypress is configured for React, save this as a `.cy.jsx` spec and run `npx cypress run --component`.
 

@@ -22,8 +22,14 @@ In each solution, show the result and explain why it follows. For code, include 
 
 For example, show a synchronous log, a promise callback, and a timer callback. Ask for the output order, then show the order and explain when the microtask queue drains.
 
+## Choose the category and deck scope
+
+- Review the registered category descriptions in `src/entities/study-catalog/model/catalog.ts` and the existing decks under `src/entities/study-catalog/model/content/`. Place the deck where a developer would look for its main interview question. For example, React state updates belong under React and testing React components belongs under Testing.
+- Extend an existing deck when the new material answers the same set of interview questions and still fits a short review. Register a new category when the topic has a distinct interview focus and none of the existing categories fits.
+- Split broad topics when the subtopics answer different interview questions and can be reviewed independently. For example, split a broad testing request into JavaScript unit tests, React component tests, and browser end-to-end tests under Testing.
+- Give each deck a distinct title and scope, a short concept summary, and worked examples with solutions. Link to related decks when that helps the reader move between topics.
+
 ## Add the deck to Prepdesk
 
-- Use an existing category that fits the topic. Register a category in `src/entities/study-catalog/model/catalog.ts` when the topic warrants a new one.
 - Save the deck as a URL-friendly Markdown file under `src/entities/study-catalog/model/content/<category>/`. Start with a level-one title and put `<!-- slide -->` on its own line between slides. Use language-tagged fences for code.
 - Check the example solutions against their prompts and run runnable snippets where practical. Follow the repository's verification instructions for new or edited decks. [AGENTS.md](../../../AGENTS.md)
