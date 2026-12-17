@@ -1,4 +1,4 @@
-# Set and Map in JavaScript
+# Set, Map, and WeakMap in JavaScript
 
 A `Set` answers “Have I seen this value?” A `Map` answers “What value did I store for this key?” Use them for tasks such as tracking selected IDs, **deduplicating results**, and **counting events**.
 
@@ -86,3 +86,55 @@ Map accepts both IDs as **separate keys** and iterates in **first-seen order**. 
 `JSON.stringify` produces `{}` for a plain Map or Set. Convert to entries or values first for JSON-compatible data, and account for how JSON represents keys and values.
 
 [MDN Set](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Set) · [MDN Map](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map) · [JavaScript values and references](/categories/javascript/pass-by-value-and-reference)
+
+<!-- slide -->
+
+## What makes a WeakMap weak?
+
+A `WeakMap` stores key-value pairs. Its **weakly held keys** let you associate data with an object without keeping that object alive.
+
+| | Map | WeakMap |
+| --- | --- | --- |
+| Keys | Any value | Objects and non-registered symbols such as `Symbol()` |
+| Object key lifetime | A reachable map keeps its keys alive | An otherwise unreachable key can be collected |
+| Read and write | `get`, `set`, `has`, `delete` | Same four methods |
+| Iterate, read `size`, or call `clear()` | Yes | No |
+
+**Why no iteration or size?** The set of visible entries could change depending on when the garbage collector runs. A WeakMap lets you look up a key you already have.
+
+<!-- slide -->
+
+## Will a WeakMap cache notice a score change?
+
+Run this in a browser console or Node.js. Predict the three logs. What happens to the cache entry once the last reference to the user is gone?
+
+~~~js
+const cache = new WeakMap()
+function doubleScore(user) {
+  if (!cache.has(user)) cache.set(user, user.score * 2)
+  return cache.get(user)
+}
+
+let user = { score: 5 }
+console.log(doubleScore(user))
+user.score = 8
+console.log(doubleScore(user))
+console.log(doubleScore({ score: 8 }))
+user = null
+~~~
+
+<!-- slide -->
+
+## Cache lifetime and freshness
+
+The logs print **10, 10, 16**.
+
+- The first call calculates and stores `10`.
+- Changing `score` keeps the **same object identity**, so the second call reads the stale value.
+- The object literal supplies a **new key**, so the third call calculates `16`.
+
+After `user = null`, the original key and its entry are **eligible for collection** if nothing else retains the key. Collection can happen later.
+
+To keep the result fresh, call `cache.delete(user)` when the score changes or use a new user object for each update.
+
+[Garbage collection and memory leaks](/categories/javascript/garbage-collection-and-memory-leaks)
