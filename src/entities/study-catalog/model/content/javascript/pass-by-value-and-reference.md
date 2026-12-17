@@ -2,7 +2,7 @@
 
 JavaScript passes every argument **by value**. For an object, the copied value is a reference to the same object. This explains why a function can mutate an object the caller can see, while reassigning a parameter only changes its local binding.
 
-An immutable update creates a new version while preserving the previous version. This lets callers keep using data they already hold.
+An **immutable update** creates a new version while preserving the previous version. A function can return an edited object without unexpectedly changing what other callers see.
 
 <!-- slide -->
 
@@ -30,6 +30,24 @@ What does this log? Which line could the caller observe?
 It logs **0 Grace**. The local `count` starts with a copy of the number. The local `user` starts with a copy of the reference to the caller's object. The property assignment mutates that shared object, and the final assignment points the local parameter at a different object.
 
 If asked whether JavaScript passes objects by reference, explain how mutation and reassignment behave.
+
+<!-- slide -->
+
+## Why does Undo restore the wrong name?
+
+**Question.** An editor saves a profile before each edit. Run this in a browser console or Node.js. What name does Undo restore?
+
+~~~js
+let profile = { name: 'Ali' }
+const undoStack = [profile]
+profile.name = 'Sara'
+profile = undoStack.pop()
+console.log(profile.name)
+~~~
+
+**Solution.** It prints **Sara**. The saved entry points to the same object the editor changed. Start over and replace the edit with `profile = { ...profile, name: 'Sara' }`. Undo now restores **Ali**.
+
+Keeping old versions intact also lets you compare **before and after** when debugging or revisit an earlier state to trace a bug.
 
 <!-- slide -->
 
@@ -89,7 +107,7 @@ console.log(items.map(item => item.name)) // ['Tea', 'Coffee']
 console.log(next[0] === items[1])        // true
 ~~~
 
-`toSorted` requires ES2023 support. It produces a **new array** and shares the item objects. The rename copies only item 2. Sharing the untouched item is called structural sharing. In older runtimes, sort a fresh copy with `[...items].sort(compare)`.
+`toSorted` requires ES2023 support. It produces a **new array** and shares the item objects. The rename copies only item 2. Reusing the unchanged coffee object across versions is **structural sharing**. In older runtimes, sort a fresh copy with `[...items].sort(compare)`.
 
 <!-- slide -->
 

@@ -59,16 +59,9 @@ export const categories = [
     slug: 'css',
     palette: '[--accent:#f2afd1] [--tint:#442c3c]',
     title: 'CSS',
-    description: 'Layout, positioning, animation, and organizing styles.',
+    description: 'Positioning, animation, and organizing styles.',
     icon: Paintbrush,
-    order: [
-      'css-positioning',
-      'flexbox',
-      'grid',
-      'css-transitions-and-transforms',
-      'sass-and-scss',
-      'css-modules',
-    ],
+    order: ['css-positioning', 'css-transitions-and-transforms', 'css-modules'],
   },
   {
     slug: 'browser',

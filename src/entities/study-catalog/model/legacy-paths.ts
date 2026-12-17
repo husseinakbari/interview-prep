@@ -1,5 +1,8 @@
 // Keep bookmarks working when decks move or merge. Paths are relative to /categories/.
 export const legacyDeckPaths = new Map([
+  ['css/flexbox', 'css'],
+  ['css/grid', 'css'],
+  ['css/sass-and-scss', 'css'],
   ['html/browser-resource-hints', 'performance/browser-resource-hints'],
   ['javascript/browser-rendering-phases', 'performance/browser-rendering-phases'],
   ['javascript/browser-storage', 'browser/browser-storage'],

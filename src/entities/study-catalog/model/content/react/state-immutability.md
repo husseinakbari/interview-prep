@@ -10,6 +10,12 @@ React gives each render a **snapshot** of its props and state. An **immutable up
 
 React compares the next state with the current state using `Object.is`. The **reference is the same**, so React can skip the update. The old snapshot now also points to the mutated object. A later render triggered by something else can expose the change.
 
+~~~js
+setSettings(previous => ({ ...previous, theme: 'dark' }))
+~~~
+
+This gives React a **new reference** and leaves the previous theme available to older event handlers.
+
 <!-- slide -->
 
 ## Repair the todo toggle
@@ -44,6 +50,20 @@ function toggle(id) {
 The original handler creates a new array and **mutates the shared todo**. A memoized row can skip rendering because it receives the same todo reference. The replacement gives the changed row a new object and preserves the other rows’ identities.
 
 React applies updater functions in order. With two queued toggles, the second updater receives the first updater’s result and restores the original `done` value.
+
+<!-- slide -->
+
+## Why not deep clone the whole list?
+
+**Question.** Each row uses `React.memo` with its default comparison and receives only a `todo` prop. If you toggle one item, which rows get a new prop reference?
+
+| Update | Changed row | Other rows |
+| --- | --- | --- |
+| Copy the array, mutate the item | Same | Same |
+| Deep clone the list, edit the clone | New | New |
+| Copy the array and the changed item | New | Same |
+
+The last approach uses **structural sharing**. React can compare each row’s prop with `Object.is` without inspecting every field. The changed row gets the update, and **unchanged rows can skip rendering**.
 
 <!-- slide -->
 

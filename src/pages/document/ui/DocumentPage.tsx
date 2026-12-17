@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ChevronLeft, ChevronRight, Maximize, Minimize } from 'lucide-react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import Reveal from 'reveal.js'
 import type { RevealApi } from 'reveal.js'
 import './reveal.css'
@@ -16,6 +16,7 @@ const keyboardKey = 'inline-block rounded border border-line px-1 py-px'
 const errorMessage = 'mb-2 text-[13px] text-danger'
 
 export default function DocumentPage({ category, doc }: { category: Category; doc: StudyDoc }) {
+  const location = useLocation()
   const viewer = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const deck = useRef<RevealApi | null>(null)
@@ -80,6 +81,12 @@ export default function DocumentPage({ category, doc }: { category: Category; do
       deck.current = null
     }
   }, [])
+
+  useEffect(() => {
+    if (!ready) return
+    const index = Number(location.hash.match(/^#\/(\d+)$/)?.[1] ?? 0)
+    deck.current?.slide(index < doc.slides.length ? index : 0)
+  }, [ready, location, doc.slides.length])
 
   useEffect(() => {
     const onFullscreenChange = () => setFullscreen(document.fullscreenElement === viewer.current)

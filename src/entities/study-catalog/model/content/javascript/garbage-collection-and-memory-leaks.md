@@ -84,3 +84,33 @@ Short-term heap growth can reflect normal allocation or a cache warming up. Repe
 **Question.** Closing a modal removes its **DOM subtree**. After opening and closing it ten times, a heap snapshot shows ten detached subtrees. Each is retained by a document listener whose callback captures the modal element. What would you change and measure?
 
 **Answer.** Remove each modal’s document listener when it closes. Then repeat the cycle and compare the number of retained detached subtrees. Removing the listener breaks the path through the document. Once any other references are gone, the closed modal can be collected. [Related deck on the JavaScript engine and call stack](/categories/javascript/javascript-engine-and-call-stack)
+
+<!-- slide -->
+
+## Can a removed button stay in memory?
+
+**Question.** Run this in a browser module after the page loads. Assume the app keeps `clicks` for the whole session. What prints, and can the browser reclaim the button after `remove()`?
+
+~~~js
+const clicks = new Map()
+function showButton() {
+  const button = document.createElement('button')
+  document.body.append(button)
+  clicks.set(button, 1)
+  console.log(clicks.get(button))
+  button.remove()
+}
+showButton()
+~~~
+
+<!-- slide -->
+
+## Follow the reference from the map
+
+The code logs **1**. Removing the button detaches it from the document. The reachable Map still holds a **strong reference** to the button as a key.
+
+If you only look up counts for buttons you already have, change the first line to `const clicks = new WeakMap()`. It still logs `1`. Once the function returns, the button can be collected if no other strong references remain.
+
+If you need to **iterate over the counts**, keep the Map and call `clicks.delete(button)` during cleanup. A WeakMap cannot release a button that another part of the app still retains.
+
+[Set, Map, and WeakMap](/categories/javascript/set-and-map)

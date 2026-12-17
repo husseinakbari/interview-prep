@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { BookOpen, Presentation } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
 import { libraryWidth } from '@/shared/ui'
+import DeckSearch from './DeckSearch'
 
 export default function Header() {
   const { pathname } = useLocation()
@@ -21,11 +22,14 @@ export default function Header() {
           </span>
           Prepdesk<span className="-ml-2.5 text-mint">.</span>
         </Link>
+        <DeckSearch />
         <Link
           to="/"
+          aria-label="Library"
           className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface-raised px-3 py-2 text-[13px] font-[650] text-mint hover:bg-surface-hover"
         >
-          <BookOpen size={16} aria-hidden /> Library
+          <BookOpen size={16} aria-hidden />{' '}
+          <span className="hidden min-[380px]:inline">Library</span>
         </Link>
       </div>
     </header>
